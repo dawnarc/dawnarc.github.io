@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="">
 <meta name="description" content="keywords: [UE4]用C&#43;&#43;如何创建Box Collision">
@@ -343,14 +343,14 @@
 <p>在蓝图中直接编辑添加Box Collision是这样的：
 ![This is an image](/img/20160803-[UE4]用C++如何创建Box Collision.jpg)</p>
 <p>如果用C++，则如下：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> CollisionBox <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> CollisionBox <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
 </span></span><span style="display:flex;"><span>CollisionBox<span style="color:#f92672">-&gt;</span>SetBoxExtent(FVector(<span style="color:#ae81ff">32.f</span>, <span style="color:#ae81ff">32.f</span>, <span style="color:#ae81ff">96.f</span>));
 </span></span><span style="display:flex;"><span>CollisionBox<span style="color:#f92672">-&gt;</span>bDynamicObstacle <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>CollisionBox<span style="color:#f92672">-&gt;</span>SetupAttachment(GetRootComponent());
 </span></span></code></pre></div><p>注：<br>
 使用CreateDefaultSubobject必须在构造函数中，如果是其他成员函数，则形式为：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> MyNewBox <span style="color:#f92672">=</span> NewObject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">this</span>);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> MyNewBox <span style="color:#f92672">=</span> NewObject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">this</span>);
 </span></span></code></pre></div><p>这里的this是一个Character指针。但这样有个问题：NewObject非构造函数中创建的Box无法及时更新NavMesh，也就是说该box在NavMesh不会被当作障碍物。</p>
 <p>其他参考：<br>
 C++创建BoxCollision(BoxComponent)并注册Overlap和Hit事件回调函数<br>

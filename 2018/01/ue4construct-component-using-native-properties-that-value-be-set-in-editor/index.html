@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, component, editor">
 <meta name="description" content="keywords: Unreal Editor Programming, Create components in Blueprint Editor, C&#43;&#43; property changed, property modification">
@@ -345,14 +345,14 @@
 <h5 id="method-1st">Method 1st</h5>
 <p>Construct component using C++ property that value edit in blueprint.</p>
 <p>Header：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> BoxComp;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> BoxComp;
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category <span style="color:#f92672">=</span> AI)
 </span></span><span style="display:flex;"><span>FVector BoxSize;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">OnConstruction</span>(<span style="color:#66d9ef">const</span> FTransform<span style="color:#f92672">&amp;</span> Transform) <span style="color:#66d9ef">override</span>;
 </span></span></code></pre></div><p>CPP:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>AMyActor<span style="color:#f92672">::</span>AMyActor()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>AMyActor<span style="color:#f92672">::</span>AMyActor()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    BoxComp <span style="color:#f92672">=</span> <span style="color:#66d9ef">nullptr</span>;
 </span></span><span style="display:flex;"><span>    BoxSize <span style="color:#f92672">=</span> FVector<span style="color:#f92672">::</span>ZeroVector;
@@ -373,12 +373,12 @@
 </span></span></code></pre></div><p>Thus, We can modify the size of component in UE4Editor.</p>
 <h5 id="method-2nd">Method 2nd</h5>
 <p>overwirte function <code>PostEditChangeProperty</code> of AActor:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#if WITH_EDITOR
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">PostEditChangeProperty</span>(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent) <span style="color:#66d9ef">override</span>;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#if WITH_EDITOR
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">PostEditChangeProperty</span>(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent) <span style="color:#66d9ef">override</span>;
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#endif
 </span></span></span></code></pre></div><h5 id="attention">Attention</h5>
 <p>1, How to Detect if PostEditChangeProperty is called from Level editor or classDefault/blueprint editor:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObjectBaseUtility<span style="color:#f92672">::</span>IsTemplate();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObjectBaseUtility<span style="color:#f92672">::</span>IsTemplate();
 </span></span></code></pre></div><p>Reference:<br>
 <a href="https://answers.unrealengine.com/questions/566843/how-to-detect-if-posteditchangeproperty-is-called.html">https://answers.unrealengine.com/questions/566843/how-to-detect-if-posteditchangeproperty-is-called.html</a></p>
 <p>2, Why Component is not visible in level editor when modify Transform in PostEditChangeProperty() callback?</p>
@@ -388,7 +388,7 @@
 Add <code>Super::PostEditChangeProperty()</code>.</p>
 <p>example<br>
 header:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPROPERTY(EditAnywhere, Category <span style="color:#f92672">=</span> ArrowTransform)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPROPERTY(EditAnywhere, Category <span style="color:#f92672">=</span> ArrowTransform)
 </span></span><span style="display:flex;"><span>    FVector RelativeLoc;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>UPROPERTY(EditAnywhere, Category <span style="color:#f92672">=</span> ArrowTransform)
@@ -397,7 +397,7 @@ header:</p>
 </span></span><span style="display:flex;"><span>UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 </span></span><span style="display:flex;"><span>    UArrowComponent<span style="color:#f92672">*</span> TestComponent;
 </span></span></code></pre></div><p>cpp:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostEditChangeProperty(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostEditChangeProperty(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>PostEditChangeProperty(PropertyChangedEvent);
 </span></span><span style="display:flex;"><span>    
@@ -439,7 +439,7 @@ header:</p>
 </figure>
 
 <p>Header:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS()
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">TESTPROJ_API</span> AMyActor : <span style="color:#66d9ef">public</span> AActor
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GENERATED_BODY()
@@ -452,9 +452,9 @@ header:</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">PostRegisterAllComponents</span>() <span style="color:#66d9ef">override</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#if WITH_EDITOR
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">PostEditChangeProperty</span>(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent) <span style="color:#66d9ef">override</span>;
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">PostEditChangeProperty</span>(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent) <span style="color:#66d9ef">override</span>;
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#endif
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">RebuildComponents</span>();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    UPROPERTY(EditAnywhere, Category <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Config&#34;</span>)
@@ -467,7 +467,7 @@ header:</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">float</span> Padding <span style="color:#f92672">=</span> <span style="color:#ae81ff">200.f</span>;
 </span></span><span style="display:flex;"><span>};
 </span></span></code></pre></div><p>CPP:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostRegisterAllComponents()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostRegisterAllComponents()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>PostRegisterAllComponents();
 </span></span><span style="display:flex;"><span>
@@ -475,7 +475,7 @@ header:</p>
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#if WITH_EDITOR
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostEditChangeProperty(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent)
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>PostEditChangeProperty(FPropertyChangedEvent<span style="color:#f92672">&amp;</span> PropertyChangedEvent)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>PostEditChangeProperty(PropertyChangedEvent);
 </span></span><span style="display:flex;"><span>    
@@ -486,12 +486,12 @@ header:</p>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#endif
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>RebuildComponents()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//must cache location before destory component, otherwise GetActorLocation() return (0, 0, 0) when paly game,
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#75715e">//because the RootComponent has been destroyed.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">const</span> FVector ActorLoc <span style="color:#f92672">=</span> GetActorLocation();
+</span></span></span><span style="display:flex;"><span>    <span style="color:#75715e">//because the RootComponent has been destroyed.
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">const</span> FVector ActorLoc <span style="color:#f92672">=</span> GetActorLocation();
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span>(UStaticMeshComponent<span style="color:#f92672">*</span> Component : Components)
 </span></span><span style="display:flex;"><span>    {

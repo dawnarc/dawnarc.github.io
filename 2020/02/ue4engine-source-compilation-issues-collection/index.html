@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, VS2019, building, typeinfo.h">
 <meta name="description" content="Keywords: UE4, VS 2019 building from source failed">
@@ -346,7 +346,7 @@
 <pre tabindex="0"><code class="language-Log" data-lang="Log">error C4668: &#39;_WIN32_WINNT_WIN10_TH2&#39; is not defined as a preprocessor macro, replacing with &#39;0&#39; for &#39;#if/#elif&#39;
 </code></pre><p>Solution:<br>
 Wrap <code>windows.h</code> with <code>AllowWindowsPlatformTypes.h</code> and <code>HideWindowsPlatformTypes.h</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#if PLATFORM_WINDOWS
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#if PLATFORM_WINDOWS
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Windows/AllowWindowsPlatformTypes.h&#34;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;windows.h&gt;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Windows/HideWindowsPlatformTypes.h&#34;</span><span style="color:#75715e">
@@ -354,15 +354,15 @@ Wrap <code>windows.h</code> with <code>AllowWindowsPlatformTypes.h</code> and <c
 </span></span></span></code></pre></div><p>Error (UE5):</p>
 <pre tabindex="0"><code class="language-Log" data-lang="Log">WARNING: do not include Microsoft/PreWindowsApi.h directly. Use Microsoft/WindowsHWrapper.h or Microsoft/AllowMicrosoftPlatformTypes.h instead
 </code></pre><p>Solution:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Microsoft/PreWindowsApi.h&#34;</span><span style="color:#75715e">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Microsoft/PreWindowsApi.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#if PLATFORM_WINDOWS
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;windows.h&gt;</span><span style="color:#75715e">
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">#endif
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Microsoft/PostWindowsApi.h&#34;</span><span style="color:#75715e">
 </span></span></span></code></pre></div><p>Build.cs (Only for UE5, not required for UE4)</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span><span style="color:#66d9ef">if</span>(Target.Platform == UnrealTargetPlatform.Win64)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span><span style="color:#66d9ef">if</span>(Target.Platform == UnrealTargetPlatform.Win64)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    PublicDefinitions.Add(<span style="color:#e6db74">&#34;WINDOWS_H_WRAPPER_GUARD&#34;</span>);
 </span></span><span style="display:flex;"><span>}
@@ -376,7 +376,7 @@ Header contains macros defined in other headers, but current header doesn&rsquo;
 e.g. *.generated.h.</p>
 <p>Solution:<br>
 Add includes:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;MyActor.generated.h&#34;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;MyActor.generated.h&#34;</span><span style="color:#75715e">
 </span></span></span></code></pre></div><h3 id="vs-2019">VS 2019</h3>
 <h5 id="fatal-error-c1083-cannot-open-include-file-typeinfoh">fatal error C1083 Cannot open include file &rsquo;typeinfo.h&rsquo;</h5>
 <p>Issue:<br>
@@ -396,7 +396,7 @@ error C4800: Implicit conversion from &#39;EnvDTE::Thread *const &#39; to bool. 
 Type checking at compilation time is more strict in VS 2019.</p>
 <p>Solution:<br>
 Add <code>Arguments.Add(&quot;/wd4800&quot;);</code> in <code>Engine\Source\Programs\UnrealBuildTool\Platform\Windows\VCToolChain.cs</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AppendCLArguments_CPP(CppCompileEnvironment CompileEnvironment, List&lt;<span style="color:#66d9ef">string</span>&gt; Arguments)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AppendCLArguments_CPP(CppCompileEnvironment CompileEnvironment, List&lt;<span style="color:#66d9ef">string</span>&gt; Arguments)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (Target.WindowsPlatform.Compiler != WindowsCompiler.Clang)
 </span></span><span style="display:flex;"><span>    {
@@ -428,12 +428,12 @@ Error   CS0246  The type or namespace name &#39;DeploymentProgress&#39; could no
 Install UWP component for Visual Studio.</p>
 <h5 id="error-while-enumerating-visual-studio-toolchains">Error while enumerating Visual Studio toolchains</h5>
 <p>Create project from UE4Editor failed:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Error while enumerating Visual Studio toolchains
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Error while enumerating Visual Studio toolchains
 </span></span></code></pre></div><p>Solution:<br>
 Install UWP component for Visual Studio.</p>
 <h5 id="error-c2440-cannot-convert-from-const-from--to">error C2440: cannot convert from &lsquo;const From *&rsquo; to</h5>
 <p>UE5 building error:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Engine\Source\Runtime\Core\Public\Containers\StringConv.h(1048): error C2440: &#39;&lt;function-style-cast&gt;&#39;: cannot convert from &#39;const From *&#39; to &#39;TStringConversion&lt;TStringConvert&lt;From,To&gt;,128&gt;&#39;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Engine\Source\Runtime\Core\Public\Containers\StringConv.h(1048): error C2440: &#39;&lt;function-style-cast&gt;&#39;: cannot convert from &#39;const From *&#39; to &#39;TStringConversion&lt;TStringConvert&lt;From,To&gt;,128&gt;&#39;
 </span></span></code></pre></div><p>Solution:<br>
 Install individual components: MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.29-16.11)</p>
 <h3 id="fragments">Fragments</h3>
@@ -441,9 +441,9 @@ Install individual components: MSVC v142 - VS 2019 C++ x64/x86 build tools (v14.
 <p>Solution:<br>
 Not only add <code>Engine</code> in <code>PublicDependencyModuleNames</code> (.Build.cs), but also change the DLL export/import declarations of function.<br>
 Old:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">extern</span> FMaterialResource<span style="color:#f92672">*</span> <span style="color:#a6e22e">FindOrCreateMaterialResource</span>() { }
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">extern</span> FMaterialResource<span style="color:#f92672">*</span> <span style="color:#a6e22e">FindOrCreateMaterialResource</span>() { }
 </span></span></code></pre></div><p>New:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>ENGINE_API FMaterialResource<span style="color:#f92672">*</span> <span style="color:#a6e22e">FindOrCreateMaterialResource</span>() { }
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>ENGINE_API FMaterialResource<span style="color:#f92672">*</span> <span style="color:#a6e22e">FindOrCreateMaterialResource</span>() { }
 </span></span></code></pre></div><p>References:<br>
 <a href="https://forums.unrealengine.com/t/what-does-coreuobject-api-engine-api-macro/279675">https://forums.unrealengine.com/t/what-does-coreuobject-api-engine-api-macro/279675</a></p>
 <hr>

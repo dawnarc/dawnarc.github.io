@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Tick Function">
 <meta name="description" content="Keywords: UE4, Tick Function Notes">
@@ -343,15 +343,15 @@
 <h5 id="enable--disable-tick">Enable &amp; Disable Tick</h5>
 <p>Trigger Tick at game beginning.<br>
 Constructor:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">// Activate ticking in order to update the cursor every frame.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>PrimaryActorTick.bCanEverTick <span style="color:#f92672">=</span> true;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">// Activate ticking in order to update the cursor every frame.
+</span></span></span><span style="display:flex;"><span>PrimaryActorTick.bCanEverTick <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>PrimaryActorTick.bStartWithTickEnabled <span style="color:#f92672">=</span> true;
 </span></span></code></pre></div><p>Trigger Tick at runtime.<br>
 Constructor:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>PrimaryActorTick.bCanEverTick <span style="color:#f92672">=</span> true;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>PrimaryActorTick.bCanEverTick <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>PrimaryActorTick.bStartWithTickEnabled <span style="color:#f92672">=</span> false;
 </span></span></code></pre></div><p>Non-constructor:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>SetActorTickEnabled(true);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>SetActorTickEnabled(true);
 </span></span></code></pre></div><h5 id="registercomponent-must-be-executed-before-attachtocomponent">RegisterComponent() must be executed before AttachToComponent()</h5>
 <p>If a Component created by <code>NewObject&lt;&gt;()</code> at run-time, <code>RegisterComponent()</code> must be executed before <code>AttachToComponent()</code>, otherwise <code>TickComponent()</code> would not be triggered on attaching finished.</p>
 <div class="alert info ">
@@ -361,29 +361,29 @@ Constructor:</p>
 <p><code>BeginPlay()</code> and <code>Tick()</code> would be triggered if an Actor created by <code>NewObject&lt;&gt;()</code> before it&rsquo;s added to scene(GameWorld), even <code>PrimaryActorTick.bCanEverTick = true;</code> was executed.</p>
 <h5 id="how-to-set-callback-function-of-next-tick">How to set callback function of next tick</h5>
 <p>In GameThread.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GetWorld()<span style="color:#f92672">-&gt;</span>GetTimerManager().SetTimerForNextTick(FTimerDelegate<span style="color:#f92672">::</span>CreateUObject(<span style="color:#66d9ef">this</span>, <span style="color:#f92672">&amp;</span>AMyCharacter<span style="color:#f92672">::</span>TestCallback));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GetWorld()<span style="color:#f92672">-&gt;</span>GetTimerManager().SetTimerForNextTick(FTimerDelegate<span style="color:#f92672">::</span>CreateUObject(<span style="color:#66d9ef">this</span>, <span style="color:#f92672">&amp;</span>AMyCharacter<span style="color:#f92672">::</span>TestCallback));
 </span></span></code></pre></div><p>or:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GetWorld()<span style="color:#f92672">-&gt;</span>GetTimerManager().SetTimerForNextTick(FTimerDelegate<span style="color:#f92672">::</span>CreateWeakLambda(<span style="color:#66d9ef">this</span>, []() 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GetWorld()<span style="color:#f92672">-&gt;</span>GetTimerManager().SetTimerForNextTick(FTimerDelegate<span style="color:#f92672">::</span>CreateWeakLambda(<span style="color:#66d9ef">this</span>, []() 
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//some codes
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    }));
+</span></span></span><span style="display:flex;"><span>    }));
 </span></span></code></pre></div><p>or:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FTimerHandle TimerHandle;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FTimerHandle TimerHandle;
 </span></span><span style="display:flex;"><span>GetWorld()<span style="color:#f92672">-&gt;</span>GetTimerManager().SetTimer(TimerHandle, []
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//some codes
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>}, <span style="color:#ae81ff">0.0001f</span>, false, <span style="color:#ae81ff">0.f</span>);
+</span></span></span><span style="display:flex;"><span>}, <span style="color:#ae81ff">0.0001f</span>, false, <span style="color:#ae81ff">0.f</span>);
 </span></span></code></pre></div><p>In non-GameThread:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FTicker<span style="color:#f92672">::</span>GetCoreTicker().AddTicker(FTickerDelegate<span style="color:#f92672">::</span>CreateLambda([arg1, arg2](<span style="color:#66d9ef">float</span> dts) {
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FTicker<span style="color:#f92672">::</span>GetCoreTicker().AddTicker(FTickerDelegate<span style="color:#f92672">::</span>CreateLambda([arg1, arg2](<span style="color:#66d9ef">float</span> dts) {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//...
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#66d9ef">return</span> true;
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> true;
 </span></span><span style="display:flex;"><span>    }));
 </span></span></code></pre></div><p>You can set parameter <code>Delay</code> (default value is 0 which means &ldquo;next frame&rdquo;) if want to delay a certain time.</p>
 <h5 id="how-to-enable-tick-function-in-editor">How to enable Tick function in Editor</h5>
 <p><code>Tick()</code> will only be executed at game run-time by default, if you want to execute <code>Tick()</code> in Editor, do that in the following way:</p>
 <p>For Actor:<br>
 Override <code>ShouldTickIfViewportsOnly()</code>, and return <code>true</code>, return value is <code>false</code> by default.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> Actor<span style="color:#f92672">::</span>ShouldTickIfViewportsOnly() <span style="color:#66d9ef">const</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> Actor<span style="color:#f92672">::</span>ShouldTickIfViewportsOnly() <span style="color:#66d9ef">const</span>
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> true;
 </span></span><span style="display:flex;"><span>}
@@ -394,11 +394,11 @@ Has <code>bTickInEditor</code> set be <code>true</code> to trigger <code>TickCom
 </div>
 <h5 id="reduce-tick-frequency">Reduce tick frequency</h5>
 <p>CPP:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Component
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>PrimaryComponentTick.TickInterval <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span>;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Component
+</span></span></span><span style="display:flex;"><span>PrimaryComponentTick.TickInterval <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//Actor
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>PrimaryActorTick.TickInterval <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span>;
+</span></span></span><span style="display:flex;"><span>PrimaryActorTick.TickInterval <span style="color:#f92672">=</span> <span style="color:#ae81ff">1.0f</span>;
 </span></span></code></pre></div><p>BP Node:</p>
 <pre><code>Set Actor Tick Interval
 </code></pre>

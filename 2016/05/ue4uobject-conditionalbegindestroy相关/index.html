@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UObject, ConditionalBeginDestroy, Destroy">
 <meta name="description" content="keywords: UE4, UObject ConditionalBeginDestroy相关">
@@ -345,18 +345,18 @@
 <h5 id="uobject-conditionalbegindestroy导致无法第二次重新load的问题">UObject ConditionalBeginDestroy()导致无法第二次重新Load的问题</h5>
 <p>现象：<br>
 如果一个材质对象首次执行垃圾回收（ConditionalBeginDestroy是对BeginDestroy的封装，BeginDestroy是不管任何因素强制回收）：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">::</span>ConditionalBeginDestroy()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">::</span>ConditionalBeginDestroy()
 </span></span></code></pre></div><p>或者：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">::</span>BeginDestroy()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">::</span>BeginDestroy()
 </span></span></code></pre></div><p>之后又需要再次加载该材质，那么调用<code>LoadObject&lt;T&gt;()</code>时，第一个参数不能为<code>nullptr</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">*</span> Obj <span style="color:#f92672">=</span> LoadObject<span style="color:#f92672">&lt;</span>UObject<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">nullptr</span>, Path);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">*</span> Obj <span style="color:#f92672">=</span> LoadObject<span style="color:#f92672">&lt;</span>UObject<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">nullptr</span>, Path);
 </span></span></code></pre></div><p>原因：<br>
 在编辑器模式下，通过<code>LoadObject</code>加载出来的对象，如果执行了Destroy，那么在不重启编辑器模式的情况下，第二次执行<code>LoadObject&lt;UObject&gt;(nullptr, Path);</code>会返回<code>nullptr</code>，即使在编辑器模式下重新启动游戏也返回<code>nullptr</code></p>
 <p>解决办法：<br>
 上述情况只存在编辑器模式下，如果是打包版本，即使一开始 Destroy，第二次 LoadObject 的时候仍然可以加载成功。</p>
 <p>如果非得希望在编辑器模式下，Destroy资源之后仍然能够正常第二次 LoadObject 该资源，方式如下：<br>
 <span class="highlight-text green">手动new一个UObject，作为LoadObject的第一个参数</span></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">*</span> Obj <span style="color:#f92672">=</span> NewObject<span style="color:#f92672">&lt;</span>UTexture2D<span style="color:#f92672">&gt;</span>();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UObject<span style="color:#f92672">*</span> Obj <span style="color:#f92672">=</span> NewObject<span style="color:#f92672">&lt;</span>UTexture2D<span style="color:#f92672">&gt;</span>();
 </span></span><span style="display:flex;"><span>LoadObject<span style="color:#f92672">&lt;</span>UObject<span style="color:#f92672">&gt;</span>(Obj, Path);
 </span></span></code></pre></div><p>这样就能正确加载了。</p>
 <p>通过上述表现可以推算出，编辑器和引擎的Runtime公用了同一个对象：</p>
@@ -370,7 +370,7 @@
 <h5 id="内存持久化-memory-persistence">内存持久化 (Memory Persistence)</h5>
 <p>上述问题中，即使在第二次加载时手动 NewObject 创建一个对象，仍然存在问题：会发现，过几秒以后，再次使用这个UObject时会出现指针非法的错误，原因是刚刚自己New的UObject被引擎从内存中回收了。
 如何禁止引擎对该UObject自动垃圾回收，而是我们自己手动执行？执行下AddToRoot：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>Obj<span style="color:#f92672">-&gt;</span>AddToRoot();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>Obj<span style="color:#f92672">-&gt;</span>AddToRoot();
 </span></span></code></pre></div><p>注：如果执行了<code>AddToRoot()</code>，那么退出程序前需要执行<code>RemoveFromRoot()</code>，否则在引擎在清理内存时会错误。</p>
 <span class="highlight-text red">如果一个UObject是SpawnActor创建出来的，那么执行Destroy()之后，再次执行Spawn是可以正常创建出来的。这点和LoadObject有区别。</span>
 <h5 id="conditionalbegindestroy并不推荐在业务逻辑中使用">ConditionalBeginDestroy()并不推荐在业务逻辑中使用</h5>
@@ -385,7 +385,7 @@
 <code>SpawnActor</code>生成出的 Actor，且 <code>AActor::bReplicates = true;</code> ，销毁时，不要用<code>ConditionalBeginDestroy()</code>，而要用<code>Destroy()</code> + WeakPtr。<br>
 Standalone 模式貌似没这种限制。</p>
 <p>崩溃日志：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Assertion failed: Index &gt;= 0 [File:D:\Build\++UE4+Release-4.16+Compile\Sync\Engine\Source\Runtime\CoreUObject\Public\UObject/UObjectArray.h] [Line: 455] 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Assertion failed: Index &gt;= 0 [File:D:\Build\++UE4+Release-4.16+Compile\Sync\Engine\Source\Runtime\CoreUObject\Public\UObject/UObjectArray.h] [Line: 455] 
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>UE4Editor_Core!FDebug::AssertFailed() [d:\build\++ue4+release-4.16+compile\sync\engine\source\runtime\core\private\misc\assertionmacros.cpp:349]
 </span></span><span style="display:flex;"><span>UE4Editor_Engine!UNetDriver::ServerReplicateActors_BuildConsiderList() [d:\build\++ue4+release-4.16+compile\sync\engine\source\runtime\engine\private\networkdriver.cpp:2600]

@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Networking">
 <meta name="description" content="Keywords: UE4, Networking">
@@ -392,12 +392,12 @@ e.g. If there&rsquo;s a requirement that make a decision to tell Client which Se
 <a href="http://www.aclockworkberry.com/custom-struct-serialization-for-networking-in-unreal-engine/">http://www.aclockworkberry.com/custom-struct-serialization-for-networking-in-unreal-engine/</a></p>
 <h3 id="engine-source-analysis-for-networking">Engine Source Analysis for Networking</h3>
 <h5 id="main-source-files-for-replication">Main source files for replication</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Runtime\Engine\Private\ActorReplication.cpp
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Runtime\Engine\Private\ActorReplication.cpp
 </span></span><span style="display:flex;"><span>Runtime\Engine\Private\Replication.cpp
 </span></span><span style="display:flex;"><span>Runtime\Engine\Public\Net\DataReplication.cpp
 </span></span><span style="display:flex;"><span>Engine\Plugins\Messaging\TcpMessaging\Source\TcpMessaging\Private\TcpMessagingModule.cpp
 </span></span></code></pre></div><h5 id="properties-used-for-replication-in-common">Properties used for Replication in Common</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** Square of the max distance from the client&#39;s viewpoint that this actor is relevant and will be replicated. */</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** Square of the max distance from the client&#39;s viewpoint that this actor is relevant and will be replicated. */</span>
 </span></span><span style="display:flex;"><span>UPROPERTY(BlueprintReadOnly, EditDefaultsOnly, Category<span style="color:#f92672">=</span>Replication)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">float</span> NetCullDistanceSquared;   
 </span></span><span style="display:flex;"><span>
@@ -419,7 +419,7 @@ e.g. If there&rsquo;s a requirement that make a decision to tell Client which Se
 </span></span></code></pre></div><h5 id="how-does-engine-check-if-actor-is-relevant-to-connection">How does engine check if Actor is relevant to connection</h5>
 <p>Critical Code:<br>
 Engine\Source\Runtime\Engine\Private\ActorReplication.cpp</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AActor<span style="color:#f92672">::</span>IsNetRelevantFor(<span style="color:#66d9ef">const</span> AActor<span style="color:#f92672">*</span> RealViewer, <span style="color:#66d9ef">const</span> AActor<span style="color:#f92672">*</span> ViewTarget, <span style="color:#66d9ef">const</span> FVector<span style="color:#f92672">&amp;</span> SrcLocation) <span style="color:#66d9ef">const</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AActor<span style="color:#f92672">::</span>IsNetRelevantFor(<span style="color:#66d9ef">const</span> AActor<span style="color:#f92672">*</span> RealViewer, <span style="color:#66d9ef">const</span> AActor<span style="color:#f92672">*</span> ViewTarget, <span style="color:#66d9ef">const</span> FVector<span style="color:#f92672">&amp;</span> SrcLocation) <span style="color:#66d9ef">const</span>
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (bAlwaysRelevant <span style="color:#f92672">||</span> IsOwnedBy(ViewTarget) <span style="color:#f92672">||</span> IsOwnedBy(RealViewer) <span style="color:#f92672">||</span> <span style="color:#66d9ef">this</span> <span style="color:#f92672">==</span> ViewTarget <span style="color:#f92672">||</span> ViewTarget <span style="color:#f92672">==</span> Instigator)
 </span></span><span style="display:flex;"><span>    {

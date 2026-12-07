@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, API, Error, GC">
 <meta name="description" content="keywords: [UE4]AddToRoot()要与RemoveFromRoot成对出现">
@@ -341,7 +341,7 @@
                 </script>
               <p>keywords: [UE4]AddToRoot()要与RemoveFromRoot成对出现</p>
 <p>如果对某个UObject执行了<code>AddToRoot()</code>，那么需要在该UObject所属的上级UOject销毁前，执行<code>RemoveFromRoot()</code>，否则当程序退出时，会出现崩溃，崩溃堆栈：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Assertion failed: !IsRooted() [File:d:\build\++ue4+release-4.13+compile\sync\engine\source\runtime\coreuobject\public\uobject\UObjectBaseUtility.h] [Line: 135] 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Assertion failed: !IsRooted() [File:d:\build\++ue4+release-4.13+compile\sync\engine\source\runtime\coreuobject\public\uobject\UObjectBaseUtility.h] [Line: 135] 
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>UE4Editor_Core!FDebug::AssertFailed() [d:\build\++ue4+release-4.13+compile\sync\engine\source\runtime\core\private\misc\outputdevice.cpp:421]
 </span></span><span style="display:flex;"><span>UE4Editor_UnrealEd!&lt;lambda_26419e543909ee92ebfb672b1e9c08dc&gt;::operator()() [d:\build\++ue4+release-4.13+compile\sync\engine\source\editor\unrealed\private\playlevel.cpp:384]
@@ -360,7 +360,7 @@
   <p>执行<code>RemoveFromRoot()</code>不要放在Actor自己对象的<code>Actor::BeginDestroy()</code>函数内（override 父类<code>BeginDestroy()</code>函数），即使是在<code>Super::BeginDestroy()</code>执行之前。否则退出游戏时（包括PIE模式（编辑器内运行游戏）下退出游戏）仍会崩溃。</p>
 </div>
 <p>override 父类<code>BeginDestroy()</code>函数并在其内部执行<code>RemoveFromRoot()</code>导致的崩溃堆栈：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>[Inline Frame] UE4Editor-Engine.dll!UObjectBaseUtility::MarkPendingKill() Line 150    C++
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>[Inline Frame] UE4Editor-Engine.dll!UObjectBaseUtility::MarkPendingKill() Line 150    C++
 </span></span><span style="display:flex;"><span>[Inline Frame] UE4Editor-Engine.dll!UWorld::MarkObjectsPendingKill::__l2::&lt;lambda_def76fd07ced75fbbe91915eb5003628&gt;::operator()(UObject * Object) Line 1500    C++
 </span></span><span style="display:flex;"><span>[Inline Frame] UE4Editor-Engine.dll!Invoke(UWorld::MarkObjectsPendingKill::__l2::&lt;lambda_def76fd07ced75fbbe91915eb5003628&gt; &amp;) Line 45    C++
 </span></span><span style="display:flex;"><span>UE4Editor-Engine.dll!UE4Function_Private::TFunctionRefCaller&lt;&lt;lambda_def76fd07ced75fbbe91915eb5003628&gt;,void __cdecl(UObject * __ptr64)&gt;::Call(void * Obj, UObject * &amp; &lt;Params_0&gt;) Line 251    C++

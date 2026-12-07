@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Plugin, LNK2019, GetPrivateStaticClass">
 <meta name="description" content="Keywords: UE4, Plugin, LNK2019, GetPrivateStaticClass">
@@ -341,12 +341,12 @@
                 </script>
               <p>Keywords: UE4, Plugin, LNK2019, GetPrivateStaticClass</p>
 <p>UE4 Plugin Link Error:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Error    LNK2019    unresolved external symbol &#34;private: static class UClass * __cdecl UMyComponent::GetPrivateStaticClass(void)&#34; (?GetPrivateStaticClass@UMyComponent@@CAPEAVUClass@@XZ) referenced in function &#34;class UMyComponent * __cdecl NewObject&lt;class UMyComponent&gt;(class UObject *)&#34; (??$NewObject@VUMyComponent@@@@YAPEAVUMyComponent@@PEAVUObject@@@Z)    ClimbWall
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>Error    LNK2019    unresolved external symbol &#34;private: static class UClass * __cdecl UMyComponent::GetPrivateStaticClass(void)&#34; (?GetPrivateStaticClass@UMyComponent@@CAPEAVUClass@@XZ) referenced in function &#34;class UMyComponent * __cdecl NewObject&lt;class UMyComponent&gt;(class UObject *)&#34; (??$NewObject@VUMyComponent@@@@YAPEAVUMyComponent@@PEAVUObject@@@Z)    ClimbWall
 </span></span></code></pre></div><h5 id="case-1">Case 1:</h5>
 <p>Maybe you removed UE4&rsquo;s macro in your headers.</p>
 <p>Solution:<br>
 Add UE4 stylized macro <code>MYPLUGIN_API</code> in headers, e.g.:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS()
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MYPLUGIN_API</span> UMyComponent : <span style="color:#66d9ef">public</span> UActorComponent
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GENERATED_BODY()
@@ -356,7 +356,7 @@ Add UE4 stylized macro <code>MYPLUGIN_API</code> in headers, e.g.:</p>
 </div>
 <p>2nd solution:<br>
 Add <code>MinimalAPI</code> in <code>UCLASS()</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS(MinimalAPI)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UCLASS(MinimalAPI)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UMyComponent</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> UActorComponent
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GENERATED_BODY()
@@ -364,7 +364,7 @@ Add <code>MinimalAPI</code> in <code>UCLASS()</code></p>
 </span></span></code></pre></div><h5 id="case-2">Case 2:</h5>
 <p>Maybe you included a header in your project, but didn&rsquo;t include module name of header in <code>.Build.cs</code>.<br>
 e.g., you included <code>Editor.h</code>, but you didn&rsquo;t add <code>UnrealEd</code> into <code>PrivateDependencyModuleNames</code> in <code>[YourProj].Build.cs</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span>PrivateDependencyModuleNames.AddRange(
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C#" data-lang="C#"><span style="display:flex;"><span>PrivateDependencyModuleNames.AddRange(
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">new</span> <span style="color:#66d9ef">string</span>[]
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;CoreUObject&#34;</span>,
@@ -377,7 +377,7 @@ e.g., you included <code>Editor.h</code>, but you didn&rsquo;t add <code>UnrealE
 </span></span></code></pre></div><h5 id="case-3">Case 3:</h5>
 <p>Maybe you declare a function but the defination lost.<br>
 example:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">fun01</span>();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">fun01</span>();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyActor<span style="color:#f92672">::</span>BeginPlay()
 </span></span><span style="display:flex;"><span>{
@@ -388,7 +388,7 @@ example:</p>
 </span></span></code></pre></div><h5 id="case-4">Case 4:</h5>
 <p>Maybe you forgot to include the module name when you include headers of other module.</p>
 <p>Project structure:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>MyGame
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>MyGame
 </span></span><span style="display:flex;"><span>    |---Source
 </span></span><span style="display:flex;"><span>          |---MyGame
 </span></span><span style="display:flex;"><span>          |     ---MyGame.Build.cs
@@ -402,7 +402,7 @@ example:</p>
 </span></span><span style="display:flex;"><span>                |---Private
 </span></span><span style="display:flex;"><span>                      ---MyBlueprintLibrary.cpp
 </span></span></code></pre></div><p>MyBlueprintLibrary.cpp</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;MyGame/MyActor.h&#34;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;MyGame/MyActor.h&#34;</span><span style="color:#75715e">
 </span></span></span></code></pre></div><p>If module (<strong>MyGame</strong>) missed directory <strong>Public</strong> and <strong>Private</strong>, and included headers (<code>MyActor.h</code>) of this module without module name: <code>#include &quot;MyActor.h&quot;</code>, this will lead to <em>LNK2019</em> error.</p>
               
             </div>

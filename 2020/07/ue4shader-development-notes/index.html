@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Shader, Development">
 <meta name="description" content="Keywords: UE4, Shader Development, Material Optimization, Shader Debugging">
@@ -380,7 +380,7 @@ r.ShaderDevelopmentMode=1
 </code></pre>
 <p>4, Now you can setup your shader source in your game source, and these shader would be compiled on editor starting.<br>
 MyActor.cpp (quoted from <code>Engine\Source\Runtime\Renderer\Private\PostProcess\PostProcessVisualizeBuffer.cpp</code>):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">namespace</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">namespace</span>
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">FVisualizeBufferPS</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> FGlobalShader
 </span></span><span style="display:flex;"><span>    {
@@ -436,11 +436,11 @@ MyActor.cpp (quoted from <code>Engine\Source\Runtime\Renderer\Private\PostProces
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>5, If want to specify the Shader Type (Global, Material, MeshMaterial, Niagara etc.), use <code>IMPLEMENT_SHADER_TYPE</code> instead of <code>IMPLEMENT_GLOBAL_SHADER</code>, see the example of <code>PostProcessMaterial.cpp</code> in engine.<br>
 quoted from <code>Engine\Source\Runtime\Renderer\Private\PostProcess\PostProcessMaterial.cpp</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>IMPLEMENT_SHADER_TYPE(,FPostProcessMaterialVS, TEXT(<span style="color:#e6db74">&#34;/Engine/Private/PostProcessMaterialShaders.usf&#34;</span>), TEXT(<span style="color:#e6db74">&#34;MainVS&#34;</span>), SF_Vertex);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>IMPLEMENT_SHADER_TYPE(,FPostProcessMaterialVS, TEXT(<span style="color:#e6db74">&#34;/Engine/Private/PostProcessMaterialShaders.usf&#34;</span>), TEXT(<span style="color:#e6db74">&#34;MainVS&#34;</span>), SF_Vertex);
 </span></span><span style="display:flex;"><span>IMPLEMENT_SHADER_TYPE(,FPostProcessMaterialPS, TEXT(<span style="color:#e6db74">&#34;/Engine/Private/PostProcessMaterialShaders.usf&#34;</span>), TEXT(<span style="color:#e6db74">&#34;MainPS&#34;</span>), SF_Pixel);
 </span></span></code></pre></div><h5 id="how-to-dump-shader-statistics-of-all-materials">How to dump shader statistics of all materials</h5>
 <p>UE5 solution:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#e6db74">&#34;D:/UE_5.2/Engine/Binaries/Win64/UnrealEditor-Cmd.exe&#34;</span> <span style="color:#e6db74">&#34;D:/TestProj/TestProj.uproject&#34;</span> -run<span style="color:#f92672">=</span>DumpMaterialShaderTypes  -targetplatform<span style="color:#f92672">=</span>Windows
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#e6db74">&#34;D:/UE_5.2/Engine/Binaries/Win64/UnrealEditor-Cmd.exe&#34;</span> <span style="color:#e6db74">&#34;D:/TestProj/TestProj.uproject&#34;</span> -run<span style="color:#f92672">=</span>DumpMaterialShaderTypes  -targetplatform<span style="color:#f92672">=</span>Windows
 </span></span></code></pre></div><p>Then results output to <code>[MyProj]/Saved/MaterialStats/.txt</code>.
 <div class="alert warning ">
   <p><code>DumpMaterialShaderTypes</code> only works for UE5.</p>
@@ -450,7 +450,7 @@ Turn on follows switch in <code>Engine\Config\ConsoleVariables.ini</code> and re
 <pre tabindex="0"><code>r.DumpShaderDebugInfo=1
 r.DumpShaderDebugShortNames=1
 </code></pre><p>Then execute cook command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>D:/UE4/Engine/Binaries/Win64/UE4Editor-Cmd.exe D:/TestTP/TestTP.uproject -run<span style="color:#f92672">=</span>Cook -TargetPlatform<span style="color:#f92672">=</span>WindowsNoEditor -fileopenlog -ddc<span style="color:#f92672">=</span>DerivedDataBackendGraph -unversioned -abslog<span style="color:#f92672">=</span>D:/UE4/Engine/Programs/AutomationTool/Saved/Cook-2023.06.09-17.05.16.txt -stdout -CrashForUAT -unattended -NoLogTimes -UTF8Output
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>D:/UE4/Engine/Binaries/Win64/UE4Editor-Cmd.exe D:/TestTP/TestTP.uproject -run<span style="color:#f92672">=</span>Cook -TargetPlatform<span style="color:#f92672">=</span>WindowsNoEditor -fileopenlog -ddc<span style="color:#f92672">=</span>DerivedDataBackendGraph -unversioned -abslog<span style="color:#f92672">=</span>D:/UE4/Engine/Programs/AutomationTool/Saved/Cook-2023.06.09-17.05.16.txt -stdout -CrashForUAT -unattended -NoLogTimes -UTF8Output
 </span></span></code></pre></div><p><div class="alert success ">
   <p>This cook command also will be executed automatically while building <code>Development</code> package.</p>
 </div>
@@ -462,16 +462,16 @@ UE4&rsquo;s cook command only output sum of shader count, UE5&rsquo;s command ou
 The prerequisite is to turn on <code>r.ShaderDevelopmentMode=1</code> in ConsoleVariables.ini.</p>
 </div>
 <p>Console command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>RecompileShaders changed
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>RecompileShaders changed
 </span></span></code></pre></div><h5 id="shader-compilation">Shader Compilation</h5>
 <p>Incredibuild may struggle with remote connections and builds may end up slower with it enabled.<br>
 You can disable Incredibuild in Engine/Config/ConsoleVariables.ini:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; r.XGEShaderCompile is now enabled by default in source. Uncomment to disable XGE shader compilation.</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; r.XGEShaderCompile is now enabled by default in source. Uncomment to disable XGE shader compilation.</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">r.XGEShaderCompile</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">0</span>
 </span></span></code></pre></div><p>Origin: <a href="https://forums.unrealengine.com/t/work-from-home-disable-xge-incredibuild/141160">https://forums.unrealengine.com/t/work-from-home-disable-xge-incredibuild/141160</a></p>
 <h5 id="shader-debugging-ue5">Shader Debugging (UE5)</h5>
 <p>Edit Engine/Config/ConsoleVariables.ini and uncomment these lines:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; Uncomment to get detailed logs on shader compiles and the opportunity to retry on errors</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; Uncomment to get detailed logs on shader compiles and the opportunity to retry on errors</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">r.ShaderDevelopmentMode</span><span style="color:#f92672">=</span><span style="color:#e6db74">1</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">; Uncomment when running with a graphical debugger (but not when profiling)</span>

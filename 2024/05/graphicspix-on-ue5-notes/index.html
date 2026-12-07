@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="Graphics, PIX, Profiling">
 <meta name="description" content="keywords: Graphics, PIX, Profiling, GPU Capture, Wave Distribution, UE5 Shader Debugging">
@@ -356,7 +356,7 @@
 <p>To address this issue on local machine, you should do profiling using programmatic API.<br>
 Steps:<br>
 Replace the line <code>PIXBeginCapture2()</code> with <code>PIXGpuCaptureNextFrames()</code> since the output file (*.wpix) can&rsquo;t be open (cause a crash when parsing the data):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#a6e22e">PIXGpuCaptureNextFrames</span>(<span style="color:#a6e22e">TEXT</span>(<span style="color:#e6db74">&#34;E:/pixtest.wpix&#34;</span>), <span style="color:#ae81ff">1</span>);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#a6e22e">PIXGpuCaptureNextFrames</span>(<span style="color:#a6e22e">TEXT</span>(<span style="color:#e6db74">&#34;E:/pixtest.wpix&#34;</span>), <span style="color:#ae81ff">1</span>);
 </span></span></code></pre></div><figure><img src="https://dawnarc.com/img/2024/20240526-%5BGraphics%5DPIX%20on%20UE5%20Notes/%5BGraphics%5DPIX%20on%20UE5%20Notes%20-%2001.gif">
 </figure>
 
@@ -380,7 +380,7 @@ Replace the line <code>PIXBeginCapture2()</code> with <code>PIXGpuCaptureNextFra
 </div>
 <h5 id="shader-debugging-in-pix">Shader Debugging in PIX</h5>
 <p>1, Edit Engine/Config/ConsoleVariables.ini and uncomment follows:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; Uncomment to get detailed logs on shader compiles and the opportunity to retry on errors</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#75715e">; Uncomment to get detailed logs on shader compiles and the opportunity to retry on errors</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">r.ShaderDevelopmentMode</span><span style="color:#f92672">=</span><span style="color:#e6db74">1</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">; Uncomment when running with a graphical debugger (but not when profiling)</span>
@@ -397,7 +397,7 @@ Replace the line <code>PIXBeginCapture2()</code> with <code>PIXGpuCaptureNextFra
   <p>Make sure there is enough space on memory, requires at least 128GB of RAM, since the building for shader debugging consumes huge memory that much more than normal building.</p>
 </div></p>
 <p>The shader source files (bytecode packaged for HLSL) output path (SM6 example) which will be packed into pak:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>MyGame\Saved\Shaders\PCD3D_SM6-PCD3D_SM6\ShaderCode-MyGame-PCD3D_SM6-PCD3D_SM6.ushaderbytecode
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-Text" data-lang="Text"><span style="display:flex;"><span>MyGame\Saved\Shaders\PCD3D_SM6-PCD3D_SM6\ShaderCode-MyGame-PCD3D_SM6-PCD3D_SM6.ushaderbytecode
 </span></span><span style="display:flex;"><span>MyGame\Saved\Shaders\PCD3D_SM6-PCD3D_SM6\ShaderCode-Global-PCD3D_SM6-PCD3D_SM6.ushaderbytecode
 </span></span></code></pre></div><p>4, Catpure GPU frame in PIX (start game with argument: <code>-d3ddebug</code>).</p>
 <p>5, Start analysis, and select target marker (GPU validation event) in the Pipeline view.
@@ -420,10 +420,10 @@ Replace the line <code>PIXBeginCapture2()</code> with <code>PIXGpuCaptureNextFra
 <a href="https://dev.epicgames.com/community/learning/tutorials/dXl5/advanced-debugging-in-unreal-engine#gpu%E2%80%93debuggingshaders">GPU – Debugging Shaders - dev.epicgames.com</a><br>
 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/shader-debugging-workflows-unreal-engine">Shader Debugging Workflows - dev.epicgames.com</a></p>
 <h5 id="gpu-timing-capture">GPU Timing Capture</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#75715e">//
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#75715e">//
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//  timing capture
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>PIXCaptureParameters captureParams <span style="color:#f92672">=</span> {};
+</span></span></span><span style="display:flex;"><span>PIXCaptureParameters captureParams <span style="color:#f92672">=</span> {};
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>captureParams.TimingCaptureParameters.CaptureGpuTiming <span style="color:#f92672">=</span> TRUE;
 </span></span><span style="display:flex;"><span>captureParams.TimingCaptureParameters.CaptureCallstacks <span style="color:#f92672">=</span> TRUE;

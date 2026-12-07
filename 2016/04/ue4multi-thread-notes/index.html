@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Thread">
 <meta name="description" content="Keywords: UE4, Multi-Thread Notes">
@@ -344,8 +344,8 @@
 <p>Origin: UnrealEngine official wiki<br>
 Example<br>
 Header:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//~~~~~ Multi Threading ~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">FPrimeNumberWorker</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> FRunnable
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//~~~~~ Multi Threading ~~~
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">class</span> <span style="color:#a6e22e">FPrimeNumberWorker</span> <span style="color:#f92672">:</span> <span style="color:#66d9ef">public</span> FRunnable
 </span></span><span style="display:flex;"><span>{    
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">/** Singleton instance, can access the thread any time via static accessor, if it is active! */</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">static</span>  FPrimeNumberWorker<span style="color:#f92672">*</span> Runnable;
@@ -363,7 +363,7 @@ Header:</p>
 </span></span><span style="display:flex;"><span>    FThreadSafeCounter StopTaskCounter;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//The actual finding of prime numbers
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    int32 <span style="color:#a6e22e">FindNextPrimeNumber</span>();
+</span></span></span><span style="display:flex;"><span>    int32 <span style="color:#a6e22e">FindNextPrimeNumber</span>();
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">private</span><span style="color:#f92672">:</span>
 </span></span><span style="display:flex;"><span>    int32                PrimesFoundCount;
@@ -372,29 +372,29 @@ Header:</p>
 </span></span><span style="display:flex;"><span>    int32                TotalPrimesToFind;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Done?
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">IsFinished</span>() <span style="color:#66d9ef">const</span>
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">IsFinished</span>() <span style="color:#66d9ef">const</span>
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> PrimesFoundCount <span style="color:#f92672">&gt;=</span> TotalPrimesToFind;
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//~~~ Thread Core Functions ~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Constructor / Destructor
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    FPrimeNumberWorker(TArray<span style="color:#f92672">&lt;</span>uint32<span style="color:#f92672">&gt;&amp;</span> TheArray, <span style="color:#66d9ef">const</span> int32 IN_PrimesToFindPerTick, AVictoryGamePlayerController<span style="color:#f92672">*</span> IN_PC);
+</span></span></span><span style="display:flex;"><span>    FPrimeNumberWorker(TArray<span style="color:#f92672">&lt;</span>uint32<span style="color:#f92672">&gt;&amp;</span> TheArray, <span style="color:#66d9ef">const</span> int32 IN_PrimesToFindPerTick, AVictoryGamePlayerController<span style="color:#f92672">*</span> IN_PC);
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> <span style="color:#f92672">~</span>FPrimeNumberWorker();
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Begin FRunnable interface.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">Init</span>();
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">Init</span>();
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> uint32 <span style="color:#a6e22e">Run</span>();
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">virtual</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">Stop</span>();
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// End FRunnable interface
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">/** Makes sure this thread has stopped properly */</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">EnsureCompletion</span>();
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//~~~ Starting and Stopping Thread ~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">/* 
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">        Start the thread and the worker from static (easy access)! 
@@ -409,12 +409,12 @@ Header:</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">static</span> <span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">IsThreadFinished</span>();
 </span></span><span style="display:flex;"><span>};
 </span></span></code></pre></div><p>CPP:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//***********************************************************
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//***********************************************************
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//Thread Worker Starts as NULL, prior to being instanced
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//        This line is essential! Compiler error without it
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>FPrimeNumberWorker<span style="color:#f92672">*</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Runnable <span style="color:#f92672">=</span> NULL;
+</span></span></span><span style="display:flex;"><span>FPrimeNumberWorker<span style="color:#f92672">*</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Runnable <span style="color:#f92672">=</span> NULL;
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//***********************************************************
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>FPrimeNumberWorker<span style="color:#f92672">::</span>FPrimeNumberWorker(TArray<span style="color:#f92672">&lt;</span>uint32<span style="color:#f92672">&gt;&amp;</span> TheArray, <span style="color:#66d9ef">const</span> int32 IN_TotalPrimesToFind, AVictoryGamePlayerController<span style="color:#f92672">*</span> IN_PC)
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">:</span> ThePC(IN_PC)
 </span></span><span style="display:flex;"><span>    , TotalPrimesToFind(IN_TotalPrimesToFind)
@@ -422,10 +422,10 @@ Header:</p>
 </span></span><span style="display:flex;"><span>    , PrimesFoundCount(<span style="color:#ae81ff">0</span>)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Link to where data should be stored
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    PrimeNumbers <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>TheArray;
+</span></span></span><span style="display:flex;"><span>    PrimeNumbers <span style="color:#f92672">=</span> <span style="color:#f92672">&amp;</span>TheArray;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    Thread <span style="color:#f92672">=</span> FRunnableThread<span style="color:#f92672">::</span>Create(<span style="color:#66d9ef">this</span>, TEXT(<span style="color:#e6db74">&#34;FPrimeNumberWorker&#34;</span>), <span style="color:#ae81ff">0</span>, TPri_BelowNormal); <span style="color:#75715e">//windows default = 8mb for thread, could specify more
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>FPrimeNumberWorker<span style="color:#f92672">::~</span>FPrimeNumberWorker()
 </span></span><span style="display:flex;"><span>{
@@ -434,10 +434,10 @@ Header:</p>
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//Init
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">bool</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Init()
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Init()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Init the Data 
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    PrimeNumbers<span style="color:#f92672">-&gt;</span>Empty();
+</span></span></span><span style="display:flex;"><span>    PrimeNumbers<span style="color:#f92672">-&gt;</span>Empty();
 </span></span><span style="display:flex;"><span>    PrimeNumbers<span style="color:#f92672">-&gt;</span>Add(<span style="color:#ae81ff">2</span>);
 </span></span><span style="display:flex;"><span>    PrimeNumbers<span style="color:#f92672">-&gt;</span>Add(<span style="color:#ae81ff">3</span>);
 </span></span><span style="display:flex;"><span> 
@@ -451,43 +451,43 @@ Header:</p>
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//Run
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>uint32 FPrimeNumberWorker<span style="color:#f92672">::</span>Run()
+</span></span></span><span style="display:flex;"><span>uint32 FPrimeNumberWorker<span style="color:#f92672">::</span>Run()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Initial wait before starting
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    FPlatformProcess<span style="color:#f92672">::</span>Sleep(<span style="color:#ae81ff">0.03</span>);
+</span></span></span><span style="display:flex;"><span>    FPlatformProcess<span style="color:#f92672">::</span>Sleep(<span style="color:#ae81ff">0.03</span>);
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//While not told to stop this thread 
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#75715e">//        and not yet finished finding Prime Numbers
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">while</span> (StopTaskCounter.GetValue() <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span> IsFinished())
+</span></span></span><span style="display:flex;"><span>    <span style="color:#75715e">//        and not yet finished finding Prime Numbers
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> (StopTaskCounter.GetValue() <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#f92672">!</span> IsFinished())
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        PrimeNumbers<span style="color:#f92672">-&gt;</span>Add(FindNextPrimeNumber());
 </span></span><span style="display:flex;"><span>        PrimesFoundCount<span style="color:#f92672">++</span>;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//***************************************
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//Show Incremental Results in Main Game Thread!
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//Show Incremental Results in Main Game Thread!
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//    Please note you should not create, destroy, or modify UObjects here.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//      Do those sort of things after all thread are completed.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//      Do those sort of things after all thread are completed.
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//      All calcs for making stuff can be done in the threads
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//         But the actual making/modifying of the UObjects should be done in main game thread.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        ThePC<span style="color:#f92672">-&gt;</span>ClientMessage(FString<span style="color:#f92672">::</span>FromInt(PrimeNumbers<span style="color:#f92672">-&gt;</span>Last()));
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//         But the actual making/modifying of the UObjects should be done in main game thread.
+</span></span></span><span style="display:flex;"><span>        ThePC<span style="color:#f92672">-&gt;</span>ClientMessage(FString<span style="color:#f92672">::</span>FromInt(PrimeNumbers<span style="color:#f92672">-&gt;</span>Last()));
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//***************************************
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//prevent thread from using too many resources
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//FPlatformProcess::Sleep(0.01);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    }
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//prevent thread from using too many resources
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//FPlatformProcess::Sleep(0.01);
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+</span></span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Run FPrimeNumberWorker::Shutdown() from the timer in Game Thread that is watching
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//to see when FPrimeNumberWorker::IsThreadFinished()
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//to see when FPrimeNumberWorker::IsThreadFinished()
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//stop
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">void</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Stop()
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> FPrimeNumberWorker<span style="color:#f92672">::</span>Stop()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    StopTaskCounter.Increment();
 </span></span><span style="display:flex;"><span>}
@@ -495,8 +495,8 @@ Header:</p>
 </span></span><span style="display:flex;"><span>FPrimeNumberWorker<span style="color:#f92672">*</span> FPrimeNumberWorker<span style="color:#f92672">::</span>JoyInit(TArray<span style="color:#f92672">&lt;</span>uint32<span style="color:#f92672">&gt;&amp;</span> TheArray, <span style="color:#66d9ef">const</span> int32 IN_TotalPrimesToFind, AVictoryGamePlayerController<span style="color:#f92672">*</span> IN_PC)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Create new instance of thread if it does not exist
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#75715e">//        and the platform supports multi threading!
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span>Runnable <span style="color:#f92672">&amp;&amp;</span> FPlatformProcess<span style="color:#f92672">::</span>SupportsMultithreading())
+</span></span></span><span style="display:flex;"><span>    <span style="color:#75715e">//        and the platform supports multi threading!
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (<span style="color:#f92672">!</span>Runnable <span style="color:#f92672">&amp;&amp;</span> FPlatformProcess<span style="color:#f92672">::</span>SupportsMultithreading())
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        Runnable <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> FPrimeNumberWorker(TheArray,IN_TotalPrimesToFind,IN_PC);            
 </span></span><span style="display:flex;"><span>    }
@@ -527,7 +527,7 @@ Header:</p>
 </span></span><span style="display:flex;"><span>int32 FPrimeNumberWorker<span style="color:#f92672">::</span>FindNextPrimeNumber()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Last known prime number  + 1
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    int32 TestPrime <span style="color:#f92672">=</span> PrimeNumbers<span style="color:#f92672">-&gt;</span>Last();
+</span></span></span><span style="display:flex;"><span>    int32 TestPrime <span style="color:#f92672">=</span> PrimeNumbers<span style="color:#f92672">-&gt;</span>Last();
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">bool</span> NumIsPrime <span style="color:#f92672">=</span> false;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span>( <span style="color:#f92672">!</span> NumIsPrime)
@@ -535,41 +535,41 @@ Header:</p>
 </span></span><span style="display:flex;"><span>        NumIsPrime <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//Try Next Number
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        TestPrime<span style="color:#f92672">++</span>;
+</span></span></span><span style="display:flex;"><span>        TestPrime<span style="color:#f92672">++</span>;
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//Modulus from 2 to current number - 1 
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#66d9ef">for</span>(int32 b <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>; b <span style="color:#f92672">&lt;</span> TestPrime; b<span style="color:#f92672">++</span>)
+</span></span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span>(int32 b <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>; b <span style="color:#f92672">&lt;</span> TestPrime; b<span style="color:#f92672">++</span>)
 </span></span><span style="display:flex;"><span>        {
 </span></span><span style="display:flex;"><span>            <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>            <span style="color:#75715e">//prevent thread from using too many resources
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>            <span style="color:#75715e">//FPlatformProcess::Sleep(0.01);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>            <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span> 
+</span></span></span><span style="display:flex;"><span>            <span style="color:#75715e">//prevent thread from using too many resources
+</span></span></span><span style="display:flex;"><span>            <span style="color:#75715e">//FPlatformProcess::Sleep(0.01);
+</span></span></span><span style="display:flex;"><span>            <span style="color:#75715e">//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+</span></span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span>(TestPrime <span style="color:#f92672">%</span> b <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>) 
 </span></span><span style="display:flex;"><span>            {
 </span></span><span style="display:flex;"><span>                NumIsPrime <span style="color:#f92672">=</span> false;
 </span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">break</span>;
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">//~~~
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>            }
+</span></span></span><span style="display:flex;"><span>            }
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span> 
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//Success!
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">return</span> TestPrime;
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> TestPrime;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Start thread:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//player controller .cpp
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//player controller .cpp
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//Multi-threading, returns handle that could be cached.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">//        use static function FPrimeNumberWorker::Shutdown() if necessary
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>FPrimeNumberWorker<span style="color:#f92672">::</span>JoyInit(PrimeNumbers, <span style="color:#ae81ff">50000</span>, <span style="color:#66d9ef">this</span>);
+</span></span></span><span style="display:flex;"><span>FPrimeNumberWorker<span style="color:#f92672">::</span>JoyInit(PrimeNumbers, <span style="color:#ae81ff">50000</span>, <span style="color:#66d9ef">this</span>);
 </span></span></code></pre></div><p>Stop thread:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> FPrimeNumberWorker<span style="color:#f92672">::</span>EnsureCompletion()  
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> FPrimeNumberWorker<span style="color:#f92672">::</span>EnsureCompletion()  
 </span></span><span style="display:flex;"><span>{  
 </span></span><span style="display:flex;"><span>    Stop();  
 </span></span><span style="display:flex;"><span>    Thread<span style="color:#f92672">-&gt;</span>WaitForCompletion();  
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h5 id="how-to-get-current-thread-name">How to get current thread name</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>uint32 ThreadId <span style="color:#f92672">=</span> FPlatformTLS<span style="color:#f92672">::</span>GetCurrentThreadId();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>uint32 ThreadId <span style="color:#f92672">=</span> FPlatformTLS<span style="color:#f92672">::</span>GetCurrentThreadId();
 </span></span><span style="display:flex;"><span>FString ThreadName <span style="color:#f92672">=</span> FThreadManager<span style="color:#f92672">::</span>Get().GetThreadName(ThreadId);
 </span></span></code></pre></div><hr>
 <p><code>“The most serious mistakes are not being made as a result of wrong answers. The true dangerous thing is asking the wrong question.” ― Peter Drucker</code></p>

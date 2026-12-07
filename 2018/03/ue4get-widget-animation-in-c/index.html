@@ -10,28 +10,28 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
-<meta name="keywords" content="">
-<meta name="description" content="keywords: [UE4]How to spawn a simple cube in C&#43;&#43;">
+<meta name="keywords" content="UE4, Widget Animation, C&#43;&#43;">
+<meta name="description" content="keywords: [UE4]Get Widget Animation in C&#43;&#43;">
 
 
-<meta property="og:description" content="keywords: [UE4]How to spawn a simple cube in C&#43;&#43;">
+<meta property="og:description" content="keywords: [UE4]Get Widget Animation in C&#43;&#43;">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[UE4]How to spawn a simple cube in C&#43;&#43;">
-<meta name="twitter:title" content="[UE4]How to spawn a simple cube in C&#43;&#43;">
-<meta property="og:url" content="https://dawnarc.com/2017/04/ue4how-to-spawn-a-simple-cube-in-c-/">
-<meta property="twitter:url" content="https://dawnarc.com/2017/04/ue4how-to-spawn-a-simple-cube-in-c-/">
+<meta property="og:title" content="[UE4]Get Widget Animation in C&#43;&#43;">
+<meta name="twitter:title" content="[UE4]Get Widget Animation in C&#43;&#43;">
+<meta property="og:url" content="https://dawnarc.com/2018/03/ue4get-widget-animation-in-c/">
+<meta property="twitter:url" content="https://dawnarc.com/2018/03/ue4get-widget-animation-in-c/">
 <meta property="og:site_name" content="玄冬Wong">
-<meta property="og:description" content="keywords: [UE4]How to spawn a simple cube in C&#43;&#43;">
-<meta name="twitter:description" content="keywords: [UE4]How to spawn a simple cube in C&#43;&#43;">
+<meta property="og:description" content="keywords: [UE4]Get Widget Animation in C&#43;&#43;">
+<meta name="twitter:description" content="keywords: [UE4]Get Widget Animation in C&#43;&#43;">
 <meta property="og:locale" content="en">
 
   
-    <meta property="article:published_time" content="2017-04-15T15:04:40">
+    <meta property="article:published_time" content="2018-03-20T18:49:02">
   
   
-    <meta property="article:modified_time" content="2023-11-28T22:23:40">
+    <meta property="article:modified_time" content="2023-11-28T23:22:20">
   
   
   
@@ -54,20 +54,20 @@
 
 
 
-  <meta property="og:image" content="https://dawnarc.com/thumbnail/beijing/thumbnail-beijing-014.jpg">
-  <meta property="twitter:image" content="https://dawnarc.com/thumbnail/beijing/thumbnail-beijing-014.jpg">
+  <meta property="og:image" content="https://dawnarc.com/thumbnail/beijing/thumbnail-beijing-005.jpg">
+  <meta property="twitter:image" content="https://dawnarc.com/thumbnail/beijing/thumbnail-beijing-005.jpg">
 
 
 
 
 
 
-    <title>[UE4]How to spawn a simple cube in C&#43;&#43;</title>
+    <title>[UE4]Get Widget Animation in C&#43;&#43;</title>
 
     <link rel="icon" href="https://dawnarc.com/favicon.png">
     
 
-    <link rel="canonical" href="https://dawnarc.com/2017/04/ue4how-to-spawn-a-simple-cube-in-c-/">
+    <link rel="canonical" href="https://dawnarc.com/2018/03/ue4get-widget-animation-in-c/">
 
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=" crossorigin="anonymous" />
@@ -295,19 +295,19 @@
             <div class="post-header main-content-wrap text-left">
   
     <h1 class="post-title" itemprop="headline">
-      [UE4]How to spawn a simple cube in C&#43;&#43;
+      [UE4]Get Widget Animation in C&#43;&#43;
     </h1>
   
   
   <div class="postShorten-meta post-meta">
     
-      <time itemprop="datePublished" datetime="2017-04-15T15:04:40&#43;08:00">
+      <time itemprop="datePublished" datetime="2018-03-20T18:49:02&#43;08:00">
         
   
   
   
   
-    Saturday, 15:04, Apr 15, 2017
+    Tuesday, 18:49, Mar 20, 2018
   
 
       </time>
@@ -339,11 +339,44 @@
                 <script>
                      (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
-              <p>keywords: [UE4]How to spawn a simple cube in C++</p>
-<p>How to spawn a simple cube in C++?<br>
-<a href="https://answers.unrealengine.com/questions/142180/how-to-spawn-a-simple-cube-in-c.html">https://answers.unrealengine.com/questions/142180/how-to-spawn-a-simple-cube-in-c.html</a></p>
+              <p>keywords: [UE4]Get Widget Animation in C++</p>
+<p>keywords：C++操作控制UMG动画、Widget Animation</p>
+<p>示例代码：</p>
+<pre><code>void UMyMenuWidget::AssignAnimations()
+{
+    UProperty* prop = GetClass()-&gt;PropertyLink;
+
+    // Run through all properties of this class to find any widget animations
+    while( prop != nullptr  )
+    {
+        // Only interested in object properties
+        if( prop-&gt;GetClass() == UObjectProperty::StaticClass() )
+        {
+            UObjectProperty* objectProp = Cast&lt;UObjectProperty&gt;(prop);
+
+            // Only want the properties that are widget animations
+            if( objectProp-&gt;PropertyClass == UWidgetAnimation::StaticClass() )
+            {
+                UObject* object = objectProp-&gt;GetObjectPropertyValue_InContainer( this );
+
+                UWidgetAnimation* widgetAnim = Cast&lt;UWidgetAnimation&gt;(object);
+
+                if( widgetAnim != nullptr )
+                {
+                    // DO SOMETHING TO STORE OFF THE ANIM PTR HERE!
+                    // E.g. add to a TArray of some struct that holds info for each anim
+                }
+            }
+        }
+
+        prop = prop-&gt;PropertyLinkNext;
+    }
+}
+</code></pre>
+<p>参考自：Get Widget Animation in C++<br>
+<a href="https://answers.unrealengine.com/questions/427948/get-widget-animation-in-c.html">https://answers.unrealengine.com/questions/427948/get-widget-animation-in-c.html</a></p>
 <hr>
-<p><code>长安，故人问我，道愁肠，?酒只依然。目断秋霄落雁，醉来时响空弦。—辛弃疾《木兰花慢》</code></p>
+<p><code>飞蛾扑火时，一定是极快乐幸福的。----三毛《撒哈拉的故事》</code></p>
               
             </div>
           </div>
@@ -368,7 +401,7 @@
           
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2017/04/zbrushproject-all%E5%AE%9E%E4%BE%8Bexample/" data-tooltip="[ZBrush]Project All实例(example)">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/03/substancepainterthe-material-workflow-from-substance-to-unreal/" data-tooltip="[SubstancePainter]The material workflow from Substance to Unreal">
               
                   <i class="fa fa-angle-left"></i>
                   
@@ -378,7 +411,7 @@
             </li>
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2017/04/zbrush%E4%BD%BF%E7%94%A8%E8%92%99%E6%9D%BF%E6%8E%8F%E7%A9%BA%E6%8C%96%E6%B4%9E/" data-tooltip="[ZBrush]使用蒙板掏空挖洞">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/03/ue4baking-lighting-across-multiple-hosts/" data-tooltip="[UE4]Baking lighting across multiple hosts">
               
                   <span class="hide-xs hide-sm text-small icon-mr"></span>
                   
@@ -434,7 +467,7 @@
           
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2017/04/zbrushproject-all%E5%AE%9E%E4%BE%8Bexample/" data-tooltip="[ZBrush]Project All实例(example)">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/03/substancepainterthe-material-workflow-from-substance-to-unreal/" data-tooltip="[SubstancePainter]The material workflow from Substance to Unreal">
               
                   <i class="fa fa-angle-left"></i>
                   
@@ -444,7 +477,7 @@
             </li>
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2017/04/zbrush%E4%BD%BF%E7%94%A8%E8%92%99%E6%9D%BF%E6%8E%8F%E7%A9%BA%E6%8C%96%E6%B4%9E/" data-tooltip="[ZBrush]使用蒙板掏空挖洞">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/03/ue4baking-lighting-across-multiple-hosts/" data-tooltip="[UE4]Baking lighting across multiple hosts">
               
                   <span class="hide-xs hide-sm text-small icon-mr"></span>
                   

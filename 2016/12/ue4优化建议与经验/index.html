@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, 性能优化, Performance, Optimization">
 <meta name="description" content="keywords：UE4性能优化、Unreal Engine Performance Optimization">
@@ -464,7 +464,7 @@ UE4为了减少depth pass (又叫depth prepass，属于UE的PrePass)的计算，
 且会导致pixel pass (属于UE的BasePass)的overdraw增加。<br>
 所以，需要根据实际项目，测试此开关对性能是正收益还是负收益。<br>
 优化选项开关（需要重启，不支持运行时切换）：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[/Script/Engine.RendererSettings]</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[/Script/Engine.RendererSettings]</span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">; 默认是3</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">r.EarlyZPass</span><span style="color:#f92672">=</span><span style="color:#e6db74">2</span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">; 默认为false</span>
@@ -501,7 +501,7 @@ Unity早期文档：灯光 Light<br>
 </li>
 <li>
 <p>如果开启体积雾，建议将灯光改成静态光，这样在Build Lighting时会生成预计算的体积雾相关数据，可显著提升体积雾性能。另外，修改以下命令行参数，在效果和性能之间做取舍：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>r.VolumetricFog.GridPixelSize
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span>r.VolumetricFog.GridPixelSize
 </span></span><span style="display:flex;"><span>r.VolumetricFog.DepthDistributionScale
 </span></span><span style="display:flex;"><span>r.VolumetricFog.GridSizeZ
 </span></span></code></pre></div></li>
@@ -621,12 +621,12 @@ Dynamic Shadow Distance 表示在多少距离内使用动态阴影，超过这�
 </li>
 <li>
 <p>指定某个skeletal mesh强制切换低LOD。虽然有console命令<code>r.SkeletalMeshLODBias</code>，但该命令是一刀切，若只是降低特定角色的lod，使用<code>SetMinLod()</code>：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>int32 MeskAssetLodNum <span style="color:#f92672">=</span> SkMeshComp<span style="color:#f92672">-&gt;</span>GetSkeletalMeshAsset()<span style="color:#f92672">-&gt;</span>GetLODNum();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>int32 MeskAssetLodNum <span style="color:#f92672">=</span> SkMeshComp<span style="color:#f92672">-&gt;</span>GetSkeletalMeshAsset()<span style="color:#f92672">-&gt;</span>GetLODNum();
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//设置mesh资产的lod，引用该mesh的所有mesh component都将使用低级别的lod。
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>SkMeshComp<span style="color:#f92672">-&gt;</span>GetSkeletalMeshAsset()<span style="color:#f92672">-&gt;</span>SetMinLod(MeskAssetLodNum <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>);
+</span></span></span><span style="display:flex;"><span>SkMeshComp<span style="color:#f92672">-&gt;</span>GetSkeletalMeshAsset()<span style="color:#f92672">-&gt;</span>SetMinLod(MeskAssetLodNum <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//设置mesh的lod，但不影响mesh资产的lod。
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>SkMeshComp<span style="color:#f92672">-&gt;</span>SetMinLOD(SkMeshComp<span style="color:#f92672">-&gt;</span>GetNumLODs() <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>);
+</span></span></span><span style="display:flex;"><span>SkMeshComp<span style="color:#f92672">-&gt;</span>SetMinLOD(SkMeshComp<span style="color:#f92672">-&gt;</span>GetNumLODs() <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>);
 </span></span></code></pre></div><p>切换mesh lod的额外收益：贴图的mipmap也会跟着切换，材质性能提升明显。</p>
 </li>
 </ol>

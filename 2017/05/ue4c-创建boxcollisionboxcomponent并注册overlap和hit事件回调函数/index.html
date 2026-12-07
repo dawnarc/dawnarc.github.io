@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Velocity, AddImpulse, Simulate Physics, Collision">
 <meta name="description" content="keywords: UE4, Overlap, Hit, Event, Callback, C&#43;&#43;, Box Collision, BoxComponent、SphereComponent, Trace Channel, 碰撞">
@@ -348,18 +348,18 @@
 <h5 id="1c中的代码编写">1，C++中的代码编写</h5>
 <p>这里我们演示的例子，是在角色身上创建一个BoxComponent，假设角色的C++ class叫AMyCharacter。
 MyCharacter.h头文件中定义：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Box对象
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UBoxComponent<span style="color:#f92672">*</span> CollisionMesh;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Box对象
+</span></span></span><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> CollisionMesh;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//OverlapBegin事件的回调函数，注意函数签名！
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UFUNCTION()
+</span></span></span><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> OnTestOverlapBegin(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex, <span style="color:#66d9ef">bool</span> bFromSweep, <span style="color:#66d9ef">const</span> FHitResult <span style="color:#f92672">&amp;</span> SweepResult);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//OverlapEnd事件的回调函数，注意函数签名！
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UFUNCTION()
+</span></span></span><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> OnTestOverlapEnd(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex);
 </span></span></code></pre></div><p>旧版本函数签名：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UFUNCTION()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> OnTestOverlapBegin(<span style="color:#66d9ef">class</span> <span style="color:#a6e22e">AActor</span><span style="color:#f92672">*</span> OtherActor, <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">UPrimitiveComponent</span><span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex, <span style="color:#66d9ef">bool</span> bFromSweep, <span style="color:#66d9ef">const</span> FHitResult <span style="color:#f92672">&amp;</span> SweepResult);
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>UFUNCTION()
@@ -368,16 +368,16 @@ MyCharacter.h头文件中定义：</p>
   <p>回调函数一定要加UFUNCTION()，否则无法注册成功，因为UE4的代码生成工具需要通过该标识生成相应的代码，变相实现虚拟机编程语言（比如Java、C#）的反射。</p>
 </div>
 <p>MyCharacter.cpp的构造函数中：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//创建BoxComponent
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CollisionMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//创建BoxComponent
+</span></span></span><span style="display:flex;"><span>CollisionMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetBoxExtent(FVector(<span style="color:#ae81ff">200.f</span>, <span style="color:#ae81ff">200.f</span>, <span style="color:#ae81ff">96.f</span>));
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>bDynamicObstacle <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetupAttachment(GetRootComponent());
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//如果需要Overlap事件，将bGenerateOverlapEvents设置为true。如果不设置，默认也为true。
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CollisionMesh<span style="color:#f92672">-&gt;</span>bGenerateOverlapEvents <span style="color:#f92672">=</span> true;
+</span></span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>bGenerateOverlapEvents <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//注意：要触发Overlap事件，SetCollisionResponseToAllChannels要么不设置，要么设置为ECR_Overlap。
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetCollisionResponseToAllChannels(ECR_Overlap);
+</span></span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetCollisionResponseToAllChannels(ECR_Overlap);
 </span></span><span style="display:flex;"><span><span style="color:#75715e">/*CollisionMesh-&gt;SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">CollisionMesh-&gt;SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">CollisionMesh-&gt;SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
@@ -385,12 +385,12 @@ MyCharacter.h头文件中定义：</p>
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">CollisionMesh-&gt;SetSimulatePhysics(true);*/</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//要触发Overlap事件，碰撞对象需要勾选属性：Generate Overlap Events
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>FScriptDelegate DelegateBegin;
+</span></span></span><span style="display:flex;"><span>FScriptDelegate DelegateBegin;
 </span></span><span style="display:flex;"><span>DelegateBegin.BindUFunction(<span style="color:#66d9ef">this</span>, <span style="color:#e6db74">&#34;OnTestOverlapBegin&#34;</span>);
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>OnComponentBeginOverlap.Add(DelegateBegin);
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>OnComponentEndOverlap.AddDynamic(<span style="color:#66d9ef">this</span>, <span style="color:#f92672">&amp;</span>AMyCharacter<span style="color:#f92672">::</span>OnTestOverlapEnd);
 </span></span></code></pre></div><p>回调函数的函数体：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>OnTestOverlapBegin(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex, <span style="color:#66d9ef">bool</span> bFromSweep, <span style="color:#66d9ef">const</span> FHitResult<span style="color:#f92672">&amp;</span> SweepResult)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>OnTestOverlapBegin(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex, <span style="color:#66d9ef">bool</span> bFromSweep, <span style="color:#66d9ef">const</span> FHitResult<span style="color:#f92672">&amp;</span> SweepResult)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GEngine<span style="color:#f92672">-&gt;</span>AddOnScreenDebugMessage(<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2.f</span>, FColor<span style="color:#f92672">::</span>Red, FString(<span style="color:#e6db74">&#34;Begin++++++++++++ &#34;</span>) <span style="color:#f92672">+</span> SweepResult.Location.ToString());
 </span></span><span style="display:flex;"><span>}
@@ -408,29 +408,29 @@ MyCharacter.h头文件中定义：</p>
 <h3 id="boxcomponent的hit事件">BoxComponent的Hit事件</h3>
 <h5 id="1c中的代码编写-1">1，C++中的代码编写</h5>
 <p>MyCharacter.h头文件中定义：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Box对象
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UBoxComponent<span style="color:#f92672">*</span> CollisionMesh;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Box对象
+</span></span></span><span style="display:flex;"><span>UBoxComponent<span style="color:#f92672">*</span> CollisionMesh;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//Hit事件的回调函数，注意函数签名！
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UFUNCTION()
+</span></span></span><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">void</span> OnTestHit(UPrimitiveComponent<span style="color:#f92672">*</span> HitComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComponent, FVector NormalImpulse, <span style="color:#66d9ef">const</span> FHitResult<span style="color:#f92672">&amp;</span> Hit);
 </span></span></code></pre></div><p>MyCharacter.cpp的构造函数中：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//创建BoxComponent
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CollisionMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//创建BoxComponent
+</span></span></span><span style="display:flex;"><span>CollisionMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UBoxComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;TestCollision&#34;</span>));
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetBoxExtent(FVector(<span style="color:#ae81ff">200.f</span>, <span style="color:#ae81ff">200.f</span>, <span style="color:#ae81ff">96.f</span>));
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>bDynamicObstacle <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetupAttachment(GetRootComponent());
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//注意：如果要让CollisionMesh-&gt;OnComponentHit的回调事件触发，必须设置：CollisionMesh-&gt;BodyInstance.SetCollisionProfileName
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CollisionMesh<span style="color:#f92672">-&gt;</span>BodyInstance.SetCollisionProfileName(<span style="color:#e6db74">&#34;MyCollisionProfile&#34;</span>);
+</span></span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>BodyInstance.SetCollisionProfileName(<span style="color:#e6db74">&#34;MyCollisionProfile&#34;</span>);
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>SetNotifyRigidBodyCollision(true);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//要触发Hit事件，碰对对象需要勾选属性：Simulation Generates Hit Events
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>FScriptDelegate DelegateHit;
+</span></span></span><span style="display:flex;"><span>FScriptDelegate DelegateHit;
 </span></span><span style="display:flex;"><span>DelegateHit.BindUFunction(<span style="color:#66d9ef">this</span>, <span style="color:#e6db74">&#34;OnTestHit&#34;</span>);
 </span></span><span style="display:flex;"><span>CollisionMesh<span style="color:#f92672">-&gt;</span>OnComponentHit.Add(DelegateHit);
 </span></span></code></pre></div><p>注意，上面设置的ProfileName：MyCollisionProfile，是在Project Settings中设置的，具体步骤见<a href="https://dawnarc.com/2017/05/ue4c-%E5%88%9B%E5%BB%BAboxcollisionboxcomponent%E5%B9%B6%E6%B3%A8%E5%86%8Coverlap%E5%92%8Chit%E4%BA%8B%E4%BB%B6%E5%9B%9E%E8%B0%83%E5%87%BD%E6%95%B0/#collision-channel-%e8%ae%be%e7%bd%ae">Collision Channel 设置</a>。</p>
 <p>回调函数的函数体：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>OnTestHit(UPrimitiveComponent<span style="color:#f92672">*</span> HitComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComponent, FVector NormalImpulse, <span style="color:#66d9ef">const</span> FHitResult<span style="color:#f92672">&amp;</span> Hit)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>OnTestHit(UPrimitiveComponent<span style="color:#f92672">*</span> HitComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComponent, FVector NormalImpulse, <span style="color:#66d9ef">const</span> FHitResult<span style="color:#f92672">&amp;</span> Hit)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GEngine<span style="color:#f92672">-&gt;</span>AddOnScreenDebugMessage(<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2.f</span>, FColor<span style="color:#f92672">::</span>Red, FString(<span style="color:#e6db74">&#34;Hit&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp; &#34;</span>) <span style="color:#f92672">+</span> Hit.Location.ToString());
 </span></span><span style="display:flex;"><span>}
@@ -509,14 +509,14 @@ MyCharacter.h头文件中定义：</p>
 新建两个 Collision Channel，分别作为物体B和物体C的 Object Type；然后再新建一个
 Collision Preset，假设叫 CollisionProfileA ，并设置该 Preset 对物体B的通道 Overlap ， 对物体C的通道 Ingore ，然后将物体A的 Collision Preset 设置成 CollisionProfileA。</p>
 <h5 id="c-设置-collision">C++ 设置 Collision</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//设置自定义 Collision 配置（只能在构造函数中使用）
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>SetCollisionProfileName(<span style="color:#e6db74">&#34;Custom&#34;</span>);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//设置自定义 Collision 配置（只能在构造函数中使用）
+</span></span></span><span style="display:flex;"><span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>SetCollisionProfileName(<span style="color:#e6db74">&#34;Custom&#34;</span>);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//设置指定通道的Response
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>SetCollisionResponseToChannel(ECC_Pawn, ECollisionResponse<span style="color:#f92672">::</span>ECR_Ignore);
+</span></span></span><span style="display:flex;"><span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>SetCollisionResponseToChannel(ECC_Pawn, ECollisionResponse<span style="color:#f92672">::</span>ECR_Ignore);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//为自己设置自定义 Collision 通道
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>BodyInstance.SetObjectType(ECollisionChannel<span style="color:#f92672">::</span>ECC_GameTraceChannel1);
+</span></span></span><span style="display:flex;"><span>GetCollisionComponent()<span style="color:#f92672">-&gt;</span>BodyInstance.SetObjectType(ECollisionChannel<span style="color:#f92672">::</span>ECC_GameTraceChannel1);
 </span></span></code></pre></div><p>其中 <code>ECollisionChannel::ECC_GameTraceChannel1</code> 为 Object Channels，例如：<code>TestCollChannel</code>。</p>
 <p><code>TestCollChannel</code>对应哪一个 <code>ECollisionChannel</code>，可以在DefaultEngine.ini找到，例如：<br>
 <code>+DefaultChannelResponses=(Channel=ECC_GameTraceChannel1,Name=&quot;TestCollChannel&quot;,DefaultResponse=ECR_Block,bTraceType=False,bStaticObject=False)</code></p>
@@ -551,7 +551,7 @@ Actor的Hit事件不需要BoxComponent，只需要注册回调即可，回调函
 <p>如果是用BoxComponent去碰撞其他物体，且想触发BoxComponent的Hit事件（通过BoxComponent.OnComponentHit.Add()注册），那么<span class="highlight-text red">其他物体的Simulate Physics属性必须设置为true，且Collision Presets属性不要设置为NoCollision</span>；
 如果是用Actor去碰撞其他物体，且想触发Actor的Hit事件（通过Actor.OnActorHit.Add()注册），那么<span class="highlight-text red">其他物体的Simulate Physics属性设置为true或false均可，且Collision Presets属性不要设置为NoCollision</span>。</p>
 <h5 id="方式2重写-notifyhit-函数">方式2：重写 NotifyHit 函数</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** 
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * Event when this actor bumps into a blocking object, or blocks another actor that bumps into it.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * This could happen due to things like Character movement, using Set Location with &#39;sweep&#39; enabled, or physics simulation.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * For events when objects overlap (e.g. walking into a trigger) see the &#39;Overlap&#39; event.
@@ -568,7 +568,7 @@ Actor的Hit事件不需要BoxComponent，只需要注册回调即可，回调函
 <h5 id="方式1onactorbeginoverlap-注册回调">方式1：OnActorBeginOverlap 注册回调</h5>
 <ol>
 <li>注册回调
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>BeginPlay()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AMyCharacter<span style="color:#f92672">::</span>BeginPlay()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>BeginPlay();
 </span></span><span style="display:flex;"><span>
@@ -579,17 +579,17 @@ Actor的Hit事件不需要BoxComponent，只需要注册回调即可，回调函
 </span></span></code></pre></div></li>
 <li>编写回调函数
 header
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UFUNCTION()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> OnOverlap(AActor<span style="color:#f92672">*</span> OverlappedActor, AActor<span style="color:#f92672">*</span> OtherActor);
 </span></span></code></pre></div>cpp
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> ATestTD2Character<span style="color:#f92672">::</span>OnOverlap(AActor<span style="color:#f92672">*</span> OverlappedActor, AActor<span style="color:#f92672">*</span> OtherActor)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> ATestTD2Character<span style="color:#f92672">::</span>OnOverlap(AActor<span style="color:#f92672">*</span> OverlappedActor, AActor<span style="color:#f92672">*</span> OtherActor)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    GEngine<span style="color:#f92672">-&gt;</span>AddOnScreenDebugMessage(<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">5.f</span>, FColor<span style="color:#f92672">::</span>Red, FString<span style="color:#f92672">::</span>Printf(TEXT(<span style="color:#e6db74">&#34;%s  %s  %s&#34;</span>), <span style="color:#f92672">*</span>GetName(), <span style="color:#f92672">*</span>OverlappedActor<span style="color:#f92672">-&gt;</span>GetName(), <span style="color:#f92672">*</span>OtherActor<span style="color:#f92672">-&gt;</span>GetName()));
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div></li>
 </ol>
 <h5 id="方式2重写-notifyactorbeginoverlap-函数">方式2：重写 NotifyActorBeginOverlap 函数</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/** 
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> *    Event when this actor overlaps another actor, for example a player walking into a trigger.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> *    For events when objects have a blocking collision, for example a player hitting a wall, see &#39;Hit&#39; events.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> *    @note Components on both this and the other Actor must have bGenerateOverlapEvents set to true to generate overlap events.
@@ -602,10 +602,10 @@ header
 </figure>
 </p>
 <h5 id="overlap事件开关">Overlap事件开关</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> UPrimitiveComponent<span style="color:#f92672">::</span>SetGenerateOverlapEvents(<span style="color:#66d9ef">bool</span> bInGenerateOverlapEvents)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> UPrimitiveComponent<span style="color:#f92672">::</span>SetGenerateOverlapEvents(<span style="color:#66d9ef">bool</span> bInGenerateOverlapEvents)
 </span></span></code></pre></div><h3 id="其他与碰撞相关">其他与碰撞相关</h3>
 <h5 id="component自身提供的检测函数">Component自身提供的检测函数</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPrimitiveComponent<span style="color:#f92672">::</span>LineTraceComponent();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPrimitiveComponent<span style="color:#f92672">::</span>LineTraceComponent();
 </span></span><span style="display:flex;"><span>UPrimitiveComponent<span style="color:#f92672">::</span>SweepComponent();
 </span></span><span style="display:flex;"><span>UPrimitiveComponent<span style="color:#f92672">::</span>ComponentOverlapComponent();
 </span></span><span style="display:flex;"><span>UPrimitiveComponent<span style="color:#f92672">::</span>OverlapComponent(); 
@@ -615,7 +615,7 @@ header
 <pre tabindex="0"><code>EventHit
 </code></pre><h5 id="using-pure-c-process-overlap-event-of-skeletalmeshcomponent">Using pure C++ process Overlap Event of SkeletalMeshComponent</h5>
 <p>Header：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">protected</span><span style="color:#f92672">:</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">protected</span><span style="color:#f92672">:</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> OnOverlapBegin(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex, <span style="color:#66d9ef">bool</span> bFromSweep, <span style="color:#66d9ef">const</span> FHitResult <span style="color:#f92672">&amp;</span> SweepResult);
@@ -623,7 +623,7 @@ header
 </span></span><span style="display:flex;"><span>UFUNCTION()
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> OnOverlapEnd(UPrimitiveComponent<span style="color:#f92672">*</span> OverlappedComponent, AActor<span style="color:#f92672">*</span> OtherActor, UPrimitiveComponent<span style="color:#f92672">*</span> OtherComp, int32 OtherBodyIndex);
 </span></span></code></pre></div><p>Constructor</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GunMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>USkeletalMeshComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;GunMesh&#34;</span>));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>GunMesh <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>USkeletalMeshComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;GunMesh&#34;</span>));
 </span></span><span style="display:flex;"><span>GunMesh<span style="color:#f92672">-&gt;</span>SetupAttachment(RootComponent);
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">static</span> ConstructorHelpers<span style="color:#f92672">::</span>FObjectFinder<span style="color:#f92672">&lt;</span>USkeletalMesh<span style="color:#f92672">&gt;</span> GunAsset(TEXT(<span style="color:#e6db74">&#34;SkeletalMesh&#39;/Game/Assets/Weapons/Meshes/AR4/SK_AR4.SK_AR4&#39;&#34;</span>));
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (GunAsset.Succeeded())
@@ -634,7 +634,7 @@ header
 </span></span><span style="display:flex;"><span>GunMesh<span style="color:#f92672">-&gt;</span>SetGenerateOverlapEvents(true);
 </span></span><span style="display:flex;"><span>GunMesh<span style="color:#f92672">-&gt;</span>SetCollisionProfileName(<span style="color:#e6db74">&#34;OverlapAll&#34;</span>);
 </span></span></code></pre></div><p>Register Event：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> ATestTD2Character<span style="color:#f92672">::</span>BeginPlay()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> ATestTD2Character<span style="color:#f92672">::</span>BeginPlay()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>BeginPlay();
 </span></span><span style="display:flex;"><span>

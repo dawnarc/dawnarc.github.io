@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Networking">
 <meta name="description" content="keywords：UE4, Replication, Relicate, Reliable, RPC, RTS Movement, Dedicated Server, 专用服务器">
@@ -347,14 +347,14 @@
 <h5 id="属性同步基本用法">属性同步基本用法</h5>
 <p>步骤：<br>
 1，对属性添加<code>UPROPERTY(Replicated)</code>宏：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Player display name
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UPROPERTY(Replicated)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//Player display name
+</span></span></span><span style="display:flex;"><span>UPROPERTY(Replicated)
 </span></span><span style="display:flex;"><span>    FString Alias_;
 </span></span></code></pre></div><p>2，属性所在的class中重写函数<code>GetLifetimeReplicatedProps</code>：<br>
 需要头文件：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Net/UnrealNetwork.h&#34;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Net/UnrealNetwork.h&#34;</span><span style="color:#75715e">
 </span></span></span></code></pre></div><p>重写函数：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestCharacter<span style="color:#f92672">::</span>GetLifetimeReplicatedProps(TArray<span style="color:#f92672">&lt;</span> FLifetimeProperty <span style="color:#f92672">&gt;</span> <span style="color:#f92672">&amp;</span> OutLifetimeProps) <span style="color:#66d9ef">const</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestCharacter<span style="color:#f92672">::</span>GetLifetimeReplicatedProps(TArray<span style="color:#f92672">&lt;</span> FLifetimeProperty <span style="color:#f92672">&gt;</span> <span style="color:#f92672">&amp;</span> OutLifetimeProps) <span style="color:#66d9ef">const</span>
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>GetLifetimeReplicatedProps(OutLifetimeProps);
 </span></span><span style="display:flex;"><span>
@@ -363,7 +363,7 @@
 </span></span></code></pre></div><h5 id="属性同步扩展用法">属性同步扩展用法</h5>
 <p>如何为同步属性添加回调函数？</p>
 <p>用法：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPROPERTY(ReplicatedUsing <span style="color:#f92672">=</span> OnHPChanged)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>UPROPERTY(ReplicatedUsing <span style="color:#f92672">=</span> OnHPChanged)
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">float</span> HealthPoint;
 </span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>UFUNCTION()
@@ -377,13 +377,13 @@
 <p>步骤：<br>
 1，对需要远程执行的函数添加宏UFUNCTION(Server, Reliable, WithValidation)或者UFUNCTION(Client, Reliable)。其中Server表示在客户端调用，在服务端执行；WithValidation表示是否需要验证函数，加上的画需要添加函数：bool MyFun_Validate()，函数体内容写在MyFun_Implementation函数内。cpp中不需要与函数名同名的函数体，只需要实现_Validate和_Implementation两个函数即可。
 头文件：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//移动角色(只在服务端执行的函数)
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>UFUNCTION(Server, Reliable, WithValidation)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//移动角色(只在服务端执行的函数)
+</span></span></span><span style="display:flex;"><span>UFUNCTION(Server, Reliable, WithValidation)
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">void</span> ServerMoveToDest(APawn<span style="color:#f92672">*</span> Panw, <span style="color:#66d9ef">const</span> FVector DestLocation);
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> <span style="color:#a6e22e">ServerMoveToDest_Validate</span>(APawn<span style="color:#f92672">*</span> Panw, <span style="color:#66d9ef">const</span> FVector DestLocation);
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">ServerMoveToDest_Implementation</span>(APawn<span style="color:#f92672">*</span> Panw, <span style="color:#66d9ef">const</span> FVector DestLocation);
 </span></span></code></pre></div><p>CPP：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AReplTestPlayerController<span style="color:#f92672">::</span>ServerMoveToDest_Validate(APawn<span style="color:#f92672">*</span> Panw, <span style="color:#66d9ef">const</span> FVector DestLocation)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AReplTestPlayerController<span style="color:#f92672">::</span>ServerMoveToDest_Validate(APawn<span style="color:#f92672">*</span> Panw, <span style="color:#66d9ef">const</span> FVector DestLocation)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> true;
 </span></span><span style="display:flex;"><span>}
@@ -391,7 +391,7 @@
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestPlayerController<span style="color:#f92672">::</span>ServerMoveToDest_Implementation(APawn<span style="color:#f92672">*</span> Pawn, <span style="color:#66d9ef">const</span> FVector DestLocation)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//logic...
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>}
+</span></span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h5 id="三种-rpc-函数区别">三种 RPC 函数区别</h5>
 <ul>
 <li>UFUNCTION(Server, Reliable, WithValidation) 客户端请求，服务端执行。<br>
@@ -433,14 +433,14 @@ Since the server can own actors itself, a &ldquo;Run on Owning Client&rdquo; eve
 </ul>
 <p>判断当前网络模式是否为Dedicated Server或者Client的API：<br>
 蓝图接口：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> UKismetSystemLibrary<span style="color:#f92672">::</span>IsServer(<span style="color:#66d9ef">const</span> UObject<span style="color:#f92672">*</span> WorldContextObject)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> UKismetSystemLibrary<span style="color:#f92672">::</span>IsServer(<span style="color:#66d9ef">const</span> UObject<span style="color:#f92672">*</span> WorldContextObject)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> UKismetSystemLibrary<span style="color:#f92672">::</span>IsDedicatedServer(<span style="color:#66d9ef">const</span> UObject<span style="color:#f92672">*</span> WorldContextObject)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> UKismetSystemLibrary<span style="color:#f92672">::</span>IsStandalone(<span style="color:#66d9ef">const</span> UObject<span style="color:#f92672">*</span> WorldContextObject)
 </span></span></code></pre></div><p>C++接口：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//CoreMisc.h下的全局函数
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">bool</span> IsRunningDedicatedServer()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//CoreMisc.h下的全局函数
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> IsRunningDedicatedServer()
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> IsRunningClientOnly()
 </span></span></code></pre></div><p>如果通过editor启动游戏：
 <div class="alert warning ">
@@ -532,7 +532,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </ul>
 <h5 id="关键函数">关键函数</h5>
 <p>1，客户端登陆</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> UMyUserWidget<span style="color:#f92672">::</span>OnBtnLoginClick()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> UMyUserWidget<span style="color:#f92672">::</span>OnBtnLoginClick()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (APlayerController<span style="color:#f92672">*</span> PC <span style="color:#f92672">=</span> GetWorld()<span style="color:#f92672">-&gt;</span>GetFirstPlayerController())
 </span></span><span style="display:flex;"><span>    {
@@ -541,7 +541,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>拒绝非法登陆请求：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AFPSGameMode<span style="color:#f92672">::</span>PreLogin(<span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Options, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Address, <span style="color:#66d9ef">const</span> FUniqueNetIdRepl<span style="color:#f92672">&amp;</span> UniqueId, FString<span style="color:#f92672">&amp;</span> ErrorMessage)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AFPSGameMode<span style="color:#f92672">::</span>PreLogin(<span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Options, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Address, <span style="color:#66d9ef">const</span> FUniqueNetIdRepl<span style="color:#f92672">&amp;</span> UniqueId, FString<span style="color:#f92672">&amp;</span> ErrorMessage)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>PreLogin(Options, Address, UniqueId, ErrorMessage);
 </span></span><span style="display:flex;"><span>
@@ -549,12 +549,12 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (UserName.Len() <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">||</span> UserMap.Find(UserName))
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//deny client&#39;s login request.
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        ErrorMessage <span style="color:#f92672">=</span> TEXT(<span style="color:#e6db74">&#34;User login repeatly!&#34;</span>);
+</span></span></span><span style="display:flex;"><span>        ErrorMessage <span style="color:#f92672">=</span> TEXT(<span style="color:#e6db74">&#34;User login repeatly!&#34;</span>);
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>将<code>ErrorMessage</code>设置为非空字符串，就表示拒绝客户端的链接。</p>
 <p>2，GameMode::InitNewPlayer()，处理登陆请求时的自定义参数，比如账号名和密码。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FString AReplTestGameMode<span style="color:#f92672">::</span>InitNewPlayer(APlayerController<span style="color:#f92672">*</span> NewPlayerController, <span style="color:#66d9ef">const</span> FUniqueNetIdRepl<span style="color:#f92672">&amp;</span> UniqueId, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Options, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Portal)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FString AReplTestGameMode<span style="color:#f92672">::</span>InitNewPlayer(APlayerController<span style="color:#f92672">*</span> NewPlayerController, <span style="color:#66d9ef">const</span> FUniqueNetIdRepl<span style="color:#f92672">&amp;</span> UniqueId, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Options, <span style="color:#66d9ef">const</span> FString<span style="color:#f92672">&amp;</span> Portal)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    FString Rs <span style="color:#f92672">=</span> Super<span style="color:#f92672">::</span>InitNewPlayer(NewPlayerController, UniqueId, Options, Portal);
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (AReplTestPlayerController<span style="color:#f92672">*</span> RTPC <span style="color:#f92672">=</span> Cast<span style="color:#f92672">&lt;</span>AReplTestPlayerController<span style="color:#f92672">&gt;</span>(NewPlayerController))
@@ -575,7 +575,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> Rs;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>3，GameMode::PostLogin()，登陆完成后的回调函数，创建角色可以放在这个函数中处理。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestGameMode<span style="color:#f92672">::</span>PostLogin(APlayerController<span style="color:#f92672">*</span> NewPlayer)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestGameMode<span style="color:#f92672">::</span>PostLogin(APlayerController<span style="color:#f92672">*</span> NewPlayer)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>PostLogin(NewPlayer);
 </span></span><span style="display:flex;"><span>
@@ -596,7 +596,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>                Player<span style="color:#f92672">-&gt;</span>SpawnDefaultController();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">//设置角色的显示名称
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>                <span style="color:#66d9ef">if</span> (AReplTestPlayerController<span style="color:#f92672">*</span> RTPC <span style="color:#f92672">=</span> Cast<span style="color:#f92672">&lt;</span>AReplTestPlayerController<span style="color:#f92672">&gt;</span>(NewPlayer))
+</span></span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> (AReplTestPlayerController<span style="color:#f92672">*</span> RTPC <span style="color:#f92672">=</span> Cast<span style="color:#f92672">&lt;</span>AReplTestPlayerController<span style="color:#f92672">&gt;</span>(NewPlayer))
 </span></span><span style="display:flex;"><span>                {
 </span></span><span style="display:flex;"><span>                    <span style="color:#66d9ef">if</span> (PlayerData<span style="color:#f92672">*</span> Data <span style="color:#f92672">=</span> AliasMap.Find(RTPC<span style="color:#f92672">-&gt;</span>PlayerAlias()))
 </span></span><span style="display:flex;"><span>                    {
@@ -614,7 +614,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>4，Character::BeginPlay()，当创建的Character进入场景时的回调函数，绑定摄像机的逻辑可以放在这个函数中</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestCharacter<span style="color:#f92672">::</span>BeginPlay()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestCharacter<span style="color:#f92672">::</span>BeginPlay()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    Super<span style="color:#f92672">::</span>BeginPlay();
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (ROLE_SimulatedProxy <span style="color:#f92672">==</span> Role <span style="color:#f92672">&amp;&amp;</span> NM_Client <span style="color:#f92672">==</span> GetNetMode())
@@ -624,7 +624,7 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> (AReplTestPlayerController<span style="color:#f92672">*</span> RTPC <span style="color:#f92672">=</span> Cast<span style="color:#f92672">&lt;</span>AReplTestPlayerController<span style="color:#f92672">&gt;</span>(PC))
 </span></span><span style="display:flex;"><span>            {
 </span></span><span style="display:flex;"><span>                <span style="color:#75715e">//因为一个客户端首次加载时会有多个玩家的角色进入场景，这里判断哪个角色才是当前客户端的
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>                <span style="color:#66d9ef">if</span> (Alias_ <span style="color:#f92672">==</span> RTPC<span style="color:#f92672">-&gt;</span>PlayerAlias())
+</span></span></span><span style="display:flex;"><span>                <span style="color:#66d9ef">if</span> (Alias_ <span style="color:#f92672">==</span> RTPC<span style="color:#f92672">-&gt;</span>PlayerAlias())
 </span></span><span style="display:flex;"><span>                {
 </span></span><span style="display:flex;"><span>                    PC<span style="color:#f92672">-&gt;</span>SetViewTarget(<span style="color:#66d9ef">this</span>);
 </span></span><span style="display:flex;"><span>                    RTPC<span style="color:#f92672">-&gt;</span>SetSimulatedCharacter(<span style="color:#66d9ef">this</span>);
@@ -634,10 +634,10 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>5，客户端判断鼠标点击事件，这里加了一个保护，如果鼠标前后两次点击的坐标距离相差小于120，则不向服务端发送位移请求，防止频繁点击时发送消息太频繁。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestPlayerController<span style="color:#f92672">::</span>MoveToMouseCursor()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">void</span> AReplTestPlayerController<span style="color:#f92672">::</span>MoveToMouseCursor()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">// Trace to see what is under the mouse cursor
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    FHitResult Hit;
+</span></span></span><span style="display:flex;"><span>    FHitResult Hit;
 </span></span><span style="display:flex;"><span>    GetHitResultUnderCursor(ECC_Visibility, false, Hit);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (Hit.bBlockingHit)
@@ -650,10 +650,10 @@ UE4Editor-Engine.dll!AController::Possess(APawn * InPawn) Line 293    C++
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>6，服务端处理Move请求的函数，ServerMoveToDest_Validate判断请求的逻辑是否合法：Pawn是不是当前客户端操控的角色，防止操控其他玩家的角色。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AReplTestPlayerController<span style="color:#f92672">::</span>ServerMoveToDest_Validate(APawn<span style="color:#f92672">*</span> Pawn, <span style="color:#66d9ef">const</span> FVector DestLocation)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#66d9ef">bool</span> AReplTestPlayerController<span style="color:#f92672">::</span>ServerMoveToDest_Validate(APawn<span style="color:#f92672">*</span> Pawn, <span style="color:#66d9ef">const</span> FVector DestLocation)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#75715e">//判断请求是否非法，不允许当前客户端操控其他客户端的角色
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    <span style="color:#66d9ef">bool</span> Rs <span style="color:#f92672">=</span> false;
+</span></span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">bool</span> Rs <span style="color:#f92672">=</span> false;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> (AReplTestCharacter<span style="color:#f92672">*</span> RTC <span style="color:#f92672">=</span> Cast<span style="color:#f92672">&lt;</span>AReplTestCharacter<span style="color:#f92672">&gt;</span>(Pawn))
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        Rs <span style="color:#f92672">=</span> RTC<span style="color:#f92672">-&gt;</span>Alias() <span style="color:#f92672">==</span> PlayerAlias();
@@ -865,7 +865,7 @@ ntdll
 <li>
 <p><span class="highlight-text red">如果一个Actor没有SetRootComponent，且没有继承蓝图（蓝图会默认创建一个DefaultComponent作为RootComponent），即使开启同步，也不会同步到客户端。</span><br>
 如果Actor不需要任何Component，建议在给其创建一个空白Component作为RootComponent。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>AMyActor<span style="color:#f92672">::</span>AMyActor()
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>AMyActor<span style="color:#f92672">::</span>AMyActor()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    bReplicates <span style="color:#f92672">=</span> true;
 </span></span><span style="display:flex;"><span>

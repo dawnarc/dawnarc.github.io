@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="">
 <meta name="description" content="keywords：UE4、AI、群体移动、闪避、避让、回避">
@@ -349,17 +349,17 @@
 <p>引擎的C++代码有个叫 <code>ADetourCrowdAIController</code> 的class，但是这个class无法继承；<br>
 要在C++中使用Detour Crowd AI，需要借助 <code>UCrowdFollowingComponent</code>，在AIController的构造函数中设置即可</p>
 <p>头文件：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>MyAIController(<span style="color:#66d9ef">const</span> FObjectInitializer<span style="color:#f92672">&amp;</span> ObjectInitializer <span style="color:#f92672">=</span> FObjectInitializer<span style="color:#f92672">::</span>Get());
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>MyAIController(<span style="color:#66d9ef">const</span> FObjectInitializer<span style="color:#f92672">&amp;</span> ObjectInitializer <span style="color:#f92672">=</span> FObjectInitializer<span style="color:#f92672">::</span>Get());
 </span></span></code></pre></div><p>cpp：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>MyAIController<span style="color:#f92672">::</span>MyAIController(<span style="color:#66d9ef">const</span> FObjectInitializer<span style="color:#f92672">&amp;</span> ObjectInitializer)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>MyAIController<span style="color:#f92672">::</span>MyAIController(<span style="color:#66d9ef">const</span> FObjectInitializer<span style="color:#f92672">&amp;</span> ObjectInitializer)
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">:</span> Super(ObjectInitializer.SetDefaultSubobjectClass<span style="color:#f92672">&lt;</span>UCrowdFollowingComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;PathFollowingComponent&#34;</span>)))
 </span></span><span style="display:flex;"><span>{        
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h5 id="转向抖动问题">转向抖动问题</h5>
 <p>使用默认的UCrowdFollowingComponent，角色在转向时会抖动，要解决这个问题，需要将属性<code>UCrowdFollowingComponent::bSuspendCrowdSimulation</code>设置为true。<br>
 完整代码：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Navigation/CrowdFollowingComponent.h&#34;</span><span style="color:#75715e">
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;Navigation/CrowdFollowingComponent.h&#34;</span><span style="color:#75715e">
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>AMyAIController<span style="color:#f92672">::</span>AMyAIController(<span style="color:#66d9ef">const</span> FObjectInitializer<span style="color:#f92672">&amp;</span> ObjectInitializer)
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">:</span> Super(ObjectInitializer.SetDefaultSubobjectClass<span style="color:#f92672">&lt;</span>UCrowdFollowingComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;PathFollowingComponent&#34;</span>)))
 </span></span><span style="display:flex;"><span>{
@@ -367,10 +367,10 @@
 </span></span><span style="display:flex;"><span>    {
 </span></span><span style="display:flex;"><span>        CrowdComp<span style="color:#f92672">-&gt;</span>SuspendCrowdSteering(true);
 </span></span><span style="display:flex;"><span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdAnticipateTurns(true);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdSeparation(true);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdPathOffset(true);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdAvoidanceQuality(ECrowdAvoidanceQuality::High);
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>    }
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdSeparation(true);
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdPathOffset(true);
+</span></span></span><span style="display:flex;"><span>        <span style="color:#75715e">//CrowdComp-&gt;SetCrowdAvoidanceQuality(ECrowdAvoidanceQuality::High);
+</span></span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><span class="highlight-text red">
 但是`SuspendCrowdSteering` 设置为true后，自动避让面前单位的功能就失效了，如果要处理这个问题，建议重写 UCrowdFollowingComponent 中的转向逻辑，因为其内部没有考虑慢速转向的问题。
@@ -386,8 +386,8 @@ FCrowdAvoidanceConfig
 <a href="https://docs.unrealengine.com/latest/INT/API/Runtime/AIModule/Navigation/FCrowdAvoidanceConfig/index.html">https://docs.unrealengine.com/latest/INT/API/Runtime/AIModule/Navigation/FCrowdAvoidanceConfig/index.html</a></p>
 <h5 id="注意事项">注意事项</h5>
 <p>1，使用UCrowdFollowingComponent时必须禁用RVO避让模式，否则无法生效：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//默认是关闭的
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>GetCharacterMovement()<span style="color:#f92672">-&gt;</span>bUseRVOAvoidance <span style="color:#f92672">=</span> false;    
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//默认是关闭的
+</span></span></span><span style="display:flex;"><span>GetCharacterMovement()<span style="color:#f92672">-&gt;</span>bUseRVOAvoidance <span style="color:#f92672">=</span> false;    
 </span></span></code></pre></div><p>2，自定义 <code>CrowdManager</code> 无法生效的bug<br>
 4.18有这个问题，最新版是否修复本没测过。</p>
 <p>现象：<br>
@@ -399,10 +399,10 @@ UE4的bug。</p>
 <li>继承NavigationSystem。</li>
 <li>复写NavigationSystem::CreateCrowdManager()
 直接在函式内生成你的CrowdManager并传进SetCrowdManager：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>SetCrowdManager(NewObject<span style="color:#f92672">&lt;</span>UCrowdManagerBase<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">this</span>, UMyCrowdManager<span style="color:#f92672">::</span>StaticClass())); 
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>SetCrowdManager(NewObject<span style="color:#f92672">&lt;</span>UCrowdManagerBase<span style="color:#f92672">&gt;</span>(<span style="color:#66d9ef">this</span>, UMyCrowdManager<span style="color:#f92672">::</span>StaticClass())); 
 </span></span></code></pre></div></li>
 <li>到Engine/Config/DefaultEngine. ini加下面两行
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">[/Script/Engine.Engine] </span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">[/Script/Engine.Engine] </span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">NavigationSystemClassName</span><span style="color:#f92672">=</span><span style="color:#e6db74">/Script/[YourProjectName].[NavigationClassName] </span>
 </span></span></code></pre></div></li>
 <li>关掉Editor重开，就可以试试看你的CrowdManager是不是运作了~</li>

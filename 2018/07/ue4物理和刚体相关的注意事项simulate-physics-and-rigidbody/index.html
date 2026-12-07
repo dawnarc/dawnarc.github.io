@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
 <meta name="keywords" content="UE4, Velocity, AddImpulse, Simulate Physics, Collision">
 <meta name="description" content="keywords: UE4, Collision, Simulate Physics, RigidBody">
@@ -342,7 +342,7 @@
               <p>keywords: UE4, Collision, Simulate Physics, RigidBody</p>
 <h5 id="uprojectilemovementcomponent相关">UProjectileMovementComponent相关</h5>
 <p>官方第一人称射击模版项目中，是在构造函数中就设置好了速度：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>ProjectileMovement <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UProjectileMovementComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;ProjectileComp&#34;</span>));
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>ProjectileMovement <span style="color:#f92672">=</span> CreateDefaultSubobject<span style="color:#f92672">&lt;</span>UProjectileMovementComponent<span style="color:#f92672">&gt;</span>(TEXT(<span style="color:#e6db74">&#34;ProjectileComp&#34;</span>));
 </span></span><span style="display:flex;"><span>ProjectileMovement<span style="color:#f92672">-&gt;</span>UpdatedComponent <span style="color:#f92672">=</span> CollisionComp;
 </span></span><span style="display:flex;"><span>ProjectileMovement<span style="color:#f92672">-&gt;</span>InitialSpeed <span style="color:#f92672">=</span> <span style="color:#ae81ff">3000.f</span>;
 </span></span><span style="display:flex;"><span>ProjectileMovement<span style="color:#f92672">-&gt;</span>MaxSpeed <span style="color:#f92672">=</span> <span style="color:#ae81ff">3000.f</span>;
@@ -399,22 +399,22 @@ Simulate Physics and Projectile Movement Component<br>
 <h5 id="不使用-movementcomponent-情况下设置-gravity-大小">不使用 MovementComponent 情况下设置 Gravity 大小</h5>
 <p>MovementComponent 有个属性<code>Gravity Scale</code>来设置重力大小。<br>
 假设一个 Actor 如果没有添加 MovementComponent ，只有一个 StaticMeshComponent ，此时 StaticMeshComponent 模拟物理时，其重力加速度较小，这种情况下有没办法设置重力加速度大小？方式如下：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>StaticMeshComp<span style="color:#f92672">-&gt;</span>SetSimulatePhysics(true);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>StaticMeshComp<span style="color:#f92672">-&gt;</span>SetSimulatePhysics(true);
 </span></span><span style="display:flex;"><span>StaticMeshComp<span style="color:#f92672">-&gt;</span>AddImpulse(SpeedInWorld);
 </span></span></code></pre></div><p>然后在 Tick 函数中每帧设置：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FVector Velocity <span style="color:#f92672">=</span> StaticMeshComp<span style="color:#f92672">-&gt;</span>GetPhysicsLinearVelocity();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span>FVector Velocity <span style="color:#f92672">=</span> StaticMeshComp<span style="color:#f92672">-&gt;</span>GetPhysicsLinearVelocity();
 </span></span><span style="display:flex;"><span>Velocity.Z <span style="color:#f92672">-=</span> <span style="color:#ae81ff">100.f</span>;
 </span></span><span style="display:flex;"><span>StaticMeshComp<span style="color:#f92672">-&gt;</span>SetPhysicsLinearVelocity(Velocity);
 </span></span></code></pre></div><p>说明：<code>GetPhysicsLinearVelocity</code> 默认为0，这里修改成 -100.f 的重力下降速率，</p>
 <h5 id="禁用开启物理">禁用、开启物理</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//禁用所有子组件的物理模拟（但是没有对应的开启物理的API）
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>AActor<span style="color:#f92672">::</span>DisableComponentsSimulatePhysics();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">//禁用所有子组件的物理模拟（但是没有对应的开启物理的API）
+</span></span></span><span style="display:flex;"><span>AActor<span style="color:#f92672">::</span>DisableComponentsSimulatePhysics();
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">//禁用指定组件的物理模拟
-</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>GetCapsuleComponent()<span style="color:#f92672">-&gt;</span>SetSimulatePhysics(false);
+</span></span></span><span style="display:flex;"><span>GetCapsuleComponent()<span style="color:#f92672">-&gt;</span>SetSimulatePhysics(false);
 </span></span><span style="display:flex;"><span>GetMesh()<span style="color:#f92672">-&gt;</span>SetSimulatePhysics(false);
 </span></span></code></pre></div><h5 id="ingore-special-actors-collision-when-it-moving">Ingore special Actor&rsquo;s Collision when it moving</h5>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/**
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C++" data-lang="C++"><span style="display:flex;"><span><span style="color:#75715e">/**
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * Tells this component whether to ignore collision with all components of a specific Actor when this component is moved.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * Components on the other Actor may also need to be told to do the same when they move.
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e"> * Does not affect movement of this component when simulating physics.

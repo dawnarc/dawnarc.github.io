@@ -10,25 +10,25 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="generator" content="Hugo 0.145.0 with theme Tranquilpeak 0.4.7-BETA">
+<meta name="generator" content="Hugo 0.159.1 with theme Tranquilpeak 0.4.7-BETA">
 <meta name="author" content="Wang Aiguo">
-<meta name="keywords" content="UMG, Drag, C&#43;&#43;, Native">
-<meta name="description" content="override NativeOnDragDetected() in the class which is draping from.">
+<meta name="keywords" content="UE4, Animation, BlendSpace">
+<meta name="description" content="FAnimNode_BlendSpacePlayer is the native source of BlendSpace which used in Animation Blueprint.">
 
 
-<meta property="og:description" content="override NativeOnDragDetected() in the class which is draping from.">
+<meta property="og:description" content="FAnimNode_BlendSpacePlayer is the native source of BlendSpace which used in Animation Blueprint.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="[UE4][UMG]How to drag item to ScrollBox using C&#43;&#43;">
-<meta name="twitter:title" content="[UE4][UMG]How to drag item to ScrollBox using C&#43;&#43;">
-<meta property="og:url" content="https://dawnarc.com/2018/11/ue4umghow-to-drag-item-to-scrollbox-using-c-/">
-<meta property="twitter:url" content="https://dawnarc.com/2018/11/ue4umghow-to-drag-item-to-scrollbox-using-c-/">
+<meta property="og:title" content="[UE4][Animation]BlendSpace for C&#43;&#43;">
+<meta name="twitter:title" content="[UE4][Animation]BlendSpace for C&#43;&#43;">
+<meta property="og:url" content="https://dawnarc.com/2019/03/ue4animationblendspace-for-c/">
+<meta property="twitter:url" content="https://dawnarc.com/2019/03/ue4animationblendspace-for-c/">
 <meta property="og:site_name" content="玄冬Wong">
-<meta property="og:description" content="override NativeOnDragDetected() in the class which is draping from.">
-<meta name="twitter:description" content="override NativeOnDragDetected() in the class which is draping from.">
+<meta property="og:description" content="FAnimNode_BlendSpacePlayer is the native source of BlendSpace which used in Animation Blueprint.">
+<meta name="twitter:description" content="FAnimNode_BlendSpacePlayer is the native source of BlendSpace which used in Animation Blueprint.">
 <meta property="og:locale" content="en">
 
   
-    <meta property="article:published_time" content="2018-11-26T16:22:02">
+    <meta property="article:published_time" content="2019-03-29T16:06:02">
   
   
     <meta property="article:modified_time" content="2022-11-19T16:22:12">
@@ -62,12 +62,12 @@
 
 
 
-    <title>[UE4][UMG]How to drag item to ScrollBox using C&#43;&#43;</title>
+    <title>[UE4][Animation]BlendSpace for C&#43;&#43;</title>
 
     <link rel="icon" href="https://dawnarc.com/favicon.png">
     
 
-    <link rel="canonical" href="https://dawnarc.com/2018/11/ue4umghow-to-drag-item-to-scrollbox-using-c-/">
+    <link rel="canonical" href="https://dawnarc.com/2019/03/ue4animationblendspace-for-c/">
 
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha256-eZrrJcwDc/3uDhsdt61sL2oOBY362qM3lon1gyExkL0=" crossorigin="anonymous" />
@@ -295,19 +295,19 @@
             <div class="post-header main-content-wrap text-left">
   
     <h1 class="post-title" itemprop="headline">
-      [UE4][UMG]How to drag item to ScrollBox using C&#43;&#43;
+      [UE4][Animation]BlendSpace for C&#43;&#43;
     </h1>
   
   
   <div class="postShorten-meta post-meta">
     
-      <time itemprop="datePublished" datetime="2018-11-26T16:22:02&#43;08:00">
+      <time itemprop="datePublished" datetime="2019-03-29T16:06:02&#43;08:00">
         
   
   
   
   
-    Monday, 16:22, Nov 26, 2018
+    Friday, 16:06, Mar 29, 2019
   
 
       </time>
@@ -339,49 +339,10 @@
                 <script>
                      (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
-              <p>override NativeOnDragDetected() in the class which is draping from.</p>
-<p>example source:</p>
-<pre><code>void UItemSlotWidget::NativeOnDragDetected(const FGeometry&amp; InGeometry,
-    const FPointerEvent&amp; InMouseEvent,
-    UDragDropOperation*&amp; OutOperation)
-{
-    Super::NativeOnDragDetected(InGeometry, InMouseEvent, OutOperation);
-    RTS_PlayerController-&gt;SetInputMode_UI_Only();
-    OutOperation = CreateItemDrag();
-}
-
-
-FReply UItemSlotWidget::NativeOnMouseButtonDown(const FGeometry &amp; InGeometry, const FPointerEvent &amp; InMouseEvent)
-{
-    FReply reply = Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
-    SetTextToInformationBar();
-    if (InMouseEvent.GetEffectingButton() == EKeys::LeftMouseButton) {
-        reply.DetectDrag(TakeWidget(), EKeys::LeftMouseButton);
-    }
-    return reply;
-}
-
-UDragDropOperation* UItemSlotWidget::CreateItemDrag() const {
-    auto drag_drop_operation = NewObject&lt;UItemDrag&gt;();
-    if (RTS_PlayerController &amp;&amp; !IsEmpty()) {
-        RTS_PlayerController-&gt;DragDropOp_property = drag_drop_operation; // for garbage collector
-        drag_drop_operation-&gt;DraggedItem = const_cast&lt;UItemSlotWidget*&gt;(this);
-        drag_drop_operation-&gt;ItemImage = currentImage_Texture2D;
-
-        auto DragVisual = CreateWidget&lt;UDraggedItem&gt;(RTS_PlayerController, URTS_FunctionLibrary::GetClassPtrOf_DraggedItem_BP());
-        DragVisual-&gt;ImageOfDraggedItem = NewObject&lt;UImage&gt;();
-        DragVisual-&gt;ImageOfDraggedItem-&gt;SetBrushFromTexture(currentImage_Texture2D);
-
-        drag_drop_operation-&gt;DefaultDragVisual = DragVisual;
-        drag_drop_operation-&gt;Pivot = EDragPivot::MouseDown;
-    }
-    return drag_drop_operation;
-}
-</code></pre>
-<p>Reference:<br>
-<a href="https://github.com/absentje/UE4/blob/master/RTS_Game/Source/RTS_Game/Private/UI/Inventory/ItemSlotWidget.cpp">https://github.com/absentje/UE4/blob/master/RTS_Game/Source/RTS_Game/Private/UI/Inventory/ItemSlotWidget.cpp</a></p>
+              <p><code>FAnimNode_BlendSpacePlayer</code> is the native source of <code>BlendSpace</code> which used in Animation Blueprint.</p>
+<p>functions <code>UpdateInternal</code> and <code>Evaluate_AnyThread</code> are the exact process of BlendSpace animation updating.</p>
 <hr>
-<p><code>一段路，走了很久依然看不到希望，那就改变方向。生活个性说说大全。</code></p>
+<p><code>凡是应该作为回忆的，由每天的报纸来确定。历史以令人晕眩的速度被改写。没有回忆的人不过是一具尸首。这么多的人在我面前走过去了，这些行尸走肉，他们记得的仅仅是官方许可他们记得的事件──而且仅仅以官方许可的方式。──《肖斯塔科维奇回忆录》</code></p>
               
             </div>
           </div>
@@ -406,7 +367,7 @@ UDragDropOperation* UItemSlotWidget::CreateItemDrag() const {
           
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/11/ue4logcompile-error-circular-dependency-detected-for-filename/" data-tooltip="[UE4]LogCompile-error-Circular dependency detected for filename">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2019/04/ue4error-msb3644-.netframeworkversionv4.6.2-were-not-found/" data-tooltip="[UE4]error MSB3644 .NETFramework,Version=v4.6.2 were not found">
               
                   <i class="fa fa-angle-left"></i>
                   
@@ -416,7 +377,7 @@ UDragDropOperation* UItemSlotWidget::CreateItemDrag() const {
             </li>
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/11/ue4occlusion-culling/" data-tooltip="[UE4]Occlusion Culling">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2019/03/ue4umg-slider-related/" data-tooltip="[UE4]UMG Slider Related">
               
                   <span class="hide-xs hide-sm text-small icon-mr"></span>
                   
@@ -472,7 +433,7 @@ UDragDropOperation* UItemSlotWidget::CreateItemDrag() const {
           
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/11/ue4logcompile-error-circular-dependency-detected-for-filename/" data-tooltip="[UE4]LogCompile-error-Circular dependency detected for filename">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2019/04/ue4error-msb3644-.netframeworkversionv4.6.2-were-not-found/" data-tooltip="[UE4]error MSB3644 .NETFramework,Version=v4.6.2 were not found">
               
                   <i class="fa fa-angle-left"></i>
                   
@@ -482,7 +443,7 @@ UDragDropOperation* UItemSlotWidget::CreateItemDrag() const {
             </li>
             <li class="post-action">
               
-                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2018/11/ue4occlusion-culling/" data-tooltip="[UE4]Occlusion Culling">
+                <a class="post-action-btn btn btn--default tooltip--top" href="https://dawnarc.com/2019/03/ue4umg-slider-related/" data-tooltip="[UE4]UMG Slider Related">
               
                   <span class="hide-xs hide-sm text-small icon-mr"></span>
                   
